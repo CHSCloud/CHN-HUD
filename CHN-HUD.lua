@@ -31,6 +31,7 @@ end
 local function initApps()
 	window.init()
 	language.loadTranslations()
+	
 	settings.init()
 	pedalsSettings.init()
 	pitLane.init()
@@ -45,6 +46,14 @@ local function initApps()
 	fuel.init()
 end
 
+-- FUNÇÃO CHAMADA PARA RESTART DAS SESSÕES
+ac.onSessionStart(function (sessionIndex, restarted)
+	callProtectedFunction(sessionLaps.onSessionStart)
+	callProtectedFunction(deltaBar.onSessionStart)
+	callProtectedFunction(pedals.onSessionStart)
+end)
+
+local sessionIndex = SIM.currentSessionIndex
 -- FUNÇÃO DE ATUALIZAÇÃO
 ---@param dt number
 function script.update(dt)
@@ -53,18 +62,18 @@ function script.update(dt)
 	CAR = ac.getCar(SIM.focusedCar)
 	USER_UI = ac.getUI()
 
+	if sessionIndex ~= SIM.currentSessionIndex then
+		sessionIndex = SIM.currentSessionIndex
+		callProtectedFunction(sessionLaps.onSessionStart)
+		callProtectedFunction(deltaBar.onSessionStart)
+		callProtectedFunction(pedals.onSessionStart)
+	end
+
 	if not isAppsInit then
 		callProtectedFunction(initApps)
 		isAppsInit = true
 	end
 end
-
--- FUNÇÃO CHAMADA PARA RESTART DAS SESSÕES
-ac.onSessionStart(function (sessionIndex, restarted)
-	callProtectedFunction(sessionLaps.onSessionStart)
-	callProtectedFunction(deltaBar.onSessionStart)
-	callProtectedFunction(pedals.onSessionStart)
-end)
 
 -- TELA DE CONFIGURAÇÕES
 function WindowSettings()
@@ -76,7 +85,6 @@ end
 function WindowCloseSettings()
 	callProtectedFunction(settings.windowCloseSettings)
 end
---
 
 -- TELA DOS PEDAIS
 function WindowPedals()
