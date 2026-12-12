@@ -1,5 +1,4 @@
 local pedalsSettings = require("src.settings.tabs.pedalsSettings")
-local utils = require("common.utils")
 
 ---@class pedalsData
 ---@field currentWindowSize vec2
@@ -23,13 +22,13 @@ local utils = require("common.utils")
 ---@field barMidleSize any
 ---@field barPaddingMidle any
 ---@field contentPositions vec2[][]
----@field initFuelInLap number
----@field fuelPerLap number[]
+---@field previousFuelPerLap number
 ---@field lapCount number
 ---@field throttleTelemetry table
 ---@field brakeTelemetry table
 ---@field clutchTelemetry table
 ---@field handbrakeTelemetry table
+---@field gearTelemetry table
 ---@field lastTelemetryPeriod number
 local pedalsData = {}
 
@@ -39,6 +38,16 @@ local function getEmptyTableDefault(points)
 	local table = {}
 	for i = 1, points, 1 do
 		table[i] = 0
+	end
+	return table
+end
+
+---@param points number
+---@return table
+local function getEmptyTableGear(points)
+	local table = {}
+	for i = 1, points, 1 do
+		table[i] = false
 	end
 	return table
 end
@@ -79,13 +88,14 @@ function pedalsData.new()
 		barMidleSize = nil,
 		barPaddingMidle = nil,
 		contentPositions = {},
-		initFuelInLap = nil,
-		fuelPerLap = {},
+        ---@diagnostic disable-next-line: undefined-field
+        previousFuelPerLap = ac.storage(ac.getTrackName() .. ac.getCarID(0) .. "previousFuelPerLap", nil):get() or 0,
 		lapCount = 0,
 		throttleTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
 		brakeTelemetry = getEmptyTableBrake(pedalsSettings.store.telemetryPeriod),
 		clutchTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
 		handbrakeTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
+		gearTelemetry = getEmptyTableGear(pedalsSettings.store.telemetryPeriod),
 		lastTelemetryPeriod = pedalsSettings.store.telemetryPeriod,
 	}
 end
@@ -134,7 +144,7 @@ function pedalsData.resetContentPositions(data, windowSize)
 		distanceLeft = pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
 	end
 	if pedalsSettings.store.telemetryActive and pedalsSettings.store.telemetryPos == 2 then
-		distanceRight = windowSize.x - (pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale + 60 * pedalsSettings.store.pedalsScale)
+		distanceRight = windowSize.x - (pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale)
 	end
 	data.contentPositions = {
 		{ vec2(distanceLeft, 0), vec2(0, 0) },
@@ -152,7 +162,7 @@ end
 function pedalsData.setPositionContentBorder(data, pos, size)
 	local positions = data.contentPositions[pos]
 
-	if positions[1].x == data.currentWindowSize.x then
+	if pos == 2 or pos == 4 then
 		positions[1].x = positions[1].x - size.x
 	end
 

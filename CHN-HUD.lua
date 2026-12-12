@@ -1,8 +1,10 @@
 TIMER = 0
 SIM = ac.getSim()
 CAR = ac.getCar(SIM.focusedCar)
+MY_CAR = ac.getCar(0)
 USER_UI = ac.getUI()
 local isAppsInit = false
+local sessionIndex = SIM.currentSessionIndex
 
 local window = require("common.window")
 local language = require("language.language")
@@ -53,13 +55,18 @@ ac.onSessionStart(function (sessionIndex, restarted)
 	callProtectedFunction(pedals.onSessionStart)
 end)
 
-local sessionIndex = SIM.currentSessionIndex
+-- FUNÇÃO CHAMADA AO ENCERRAR O JOGO
+ac.onRelease(function (item)
+	fuel.onGameClone()
+end)
+
 -- FUNÇÃO DE ATUALIZAÇÃO
 ---@param dt number
 function script.update(dt)
 	TIMER = TIMER + dt
 	SIM = ac.getSim()
 	CAR = ac.getCar(SIM.focusedCar)
+	MY_CAR = ac.getCar(0)
 	USER_UI = ac.getUI()
 
 	if sessionIndex ~= SIM.currentSessionIndex then

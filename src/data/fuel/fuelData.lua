@@ -3,6 +3,7 @@
 ---@field windowHeight number
 ---@field fontTitle number
 ---@field fontContent number
+---@field previousFuelPerLap number
 local fuelData = {}
 
 ---@return fuelData
@@ -12,6 +13,8 @@ function fuelData.new()
         windowHeight = 0,
         fontTitle = 16,
         fontContent = 10,
+        ---@diagnostic disable-next-line: undefined-field
+        previousFuelPerLap = ac.storage(ac.getTrackName() .. ac.getCarID(0) .. "previousFuelPerLap", nil):get() or 0
     }
 end
 
