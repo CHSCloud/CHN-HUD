@@ -1,4 +1,4 @@
-local pitLaneSettings = require("src.settings.tabs.pitLaneSettings")
+local pitLaneSettings = require("src.settings.tabs.pitLane.pitLaneSettings")
 local rect = require("src.ui.background.rect")
 local types = {}
 

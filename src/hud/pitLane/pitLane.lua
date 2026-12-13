@@ -1,4 +1,4 @@
-local pitLaneSettings = require("src.settings.tabs.pitLaneSettings")
+local pitLaneSettings = require("src.settings.tabs.pitLane.pitLaneSettings")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local window = require("common.window")
 local pitLaneData = require("src.data.pitLane.pitLaneData")

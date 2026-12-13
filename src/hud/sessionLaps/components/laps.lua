@@ -1,4 +1,4 @@
-local sessionLapsSettings = require("src.settings.tabs.sessionLapsSettings")
+local sessionLapsSettings = require("src.settings.tabs.sessionLaps.sessionLapsSettings")
 local language = require("language.language")
 local laps = {}
 

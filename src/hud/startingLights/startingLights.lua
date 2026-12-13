@@ -1,6 +1,6 @@
 local window = require("common.window")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
-local startingLightsSettings = require("src.settings.tabs.startingLightsSettings")
+local startingLightsSettings = require("src.settings.tabs.startingLights.startingLightsSettings")
 local startingLightsData = require("src.data.startingLights.startingLightsData")
 
 local sessionStarting = require("src.hud.startingLights.components.sessionStarting")

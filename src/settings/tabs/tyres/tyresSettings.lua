@@ -6,16 +6,11 @@ local tyresSettings = {}
 
 local defaultValues = {
 	tyresScale = 1,
-
 	idealTempActive = true,
-
 	tyresNameActive = true,
-
 	psiActive = true,
 	psiDeltaActive = true,
-
 	coreTempActive = true,
-
 	wearActive = true,
 }
 

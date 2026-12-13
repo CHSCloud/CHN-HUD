@@ -1,4 +1,4 @@
-local sessionLapsSettings = require("src.settings.tabs.sessionLapsSettings")
+local sessionLapsSettings = require("src.settings.tabs.sessionLaps.sessionLapsSettings")
 ---@class sessionLapsData
 ---@field previousBestlap number
 ---@field currentWindowSize vec2

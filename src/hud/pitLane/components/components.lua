@@ -1,4 +1,4 @@
-local pitLaneSettings = require("src.settings.tabs.pitLaneSettings")
+local pitLaneSettings = require("src.settings.tabs.pitLane.pitLaneSettings")
 local language = require("language.language")
 
 local components = {}

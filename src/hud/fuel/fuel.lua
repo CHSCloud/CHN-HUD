@@ -1,7 +1,7 @@
 local window = require("common.window")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local language = require("language.language")
-local fuelSettings = require("src.settings.tabs.fuelSettings")
+local fuelSettings = require("src.settings.tabs.fuel.fuelSettings")
 local fuelData = require("src.data.fuel.fuelData")
 local rect = require("src.ui.background.rect")
 

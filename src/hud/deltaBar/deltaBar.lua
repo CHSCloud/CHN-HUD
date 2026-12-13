@@ -1,6 +1,6 @@
 local window = require("common.window")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
-local deltaBarSettings = require("src.settings.tabs.deltaBarSettings")
+local deltaBarSettings = require("src.settings.tabs.deltaBar.deltaBarSettings")
 local deltaBarData = require("src.data.deltaBar.deltaBarData")
 local rect = require("src.ui.background.rect")
 

@@ -1,4 +1,4 @@
-local tyresSettings = require("src.settings.tabs.tyresSettings")
+local tyresSettings = require("src.settings.tabs.tyres.tyresSettings")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local window = require("common.window")
 local language = require("language.language")

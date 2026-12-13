@@ -1,4 +1,4 @@
-local sessionLapsSettings = require("src.settings.tabs.sessionLapsSettings")
+local sessionLapsSettings = require("src.settings.tabs.sessionLaps.sessionLapsSettings")
 local sessionLapsData = require("src.data.sessionLaps.sessionLapsData")
 local rect = require("src.ui.background.rect")
 local utils = require("common.utils")

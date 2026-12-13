@@ -1,4 +1,4 @@
-local sessionFlagsSettings = require("src.settings.tabs.sessionFlagsSettings")
+local sessionFlagsSettings = require("src.settings.tabs.sessionFlags.sessionFlagsSettings")
 local language = require("language.language")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local window = require("common.window")

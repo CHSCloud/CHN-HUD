@@ -1,4 +1,4 @@
-local startingLightsSettings = require("src.settings.tabs.startingLightsSettings")
+local startingLightsSettings = require("src.settings.tabs.startingLights.startingLightsSettings")
 local rect = require("src.ui.background.rect")
 
 local settingsActive = {}

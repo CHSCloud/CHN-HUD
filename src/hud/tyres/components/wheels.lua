@@ -1,4 +1,4 @@
-local tyresSettings = require("src.settings.tabs.tyresSettings")
+local tyresSettings = require("src.settings.tabs.tyres.tyresSettings")
 local rect = require("src.ui.background.rect")
 local utils = require("common.utils")
 local wheels = {}

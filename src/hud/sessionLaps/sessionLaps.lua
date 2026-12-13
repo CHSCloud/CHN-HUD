@@ -1,4 +1,4 @@
-local sessionLapsSettings = require("src.settings.tabs.sessionLapsSettings")
+local sessionLapsSettings = require("src.settings.tabs.sessionLaps.sessionLapsSettings")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local rect = require("src.ui.background.rect")
 local window = require("common.window")

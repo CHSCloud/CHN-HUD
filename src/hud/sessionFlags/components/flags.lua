@@ -1,4 +1,4 @@
-local sessionFlagsSettings = require("src.settings.tabs.sessionFlagsSettings")
+local sessionFlagsSettings = require("src.settings.tabs.sessionFlags.sessionFlagsSettings")
 local rect = require("src.ui.background.rect")
 local flags = {}
 
