@@ -141,5 +141,7 @@
     "INVERT_GRAPH": "Invertir gráfico",
     "PERIOD": "Período",
     "IMAGES": "Imágenes",
-    "SELECT_WHEEL": "Seleccionar volante"
+    "SELECT_WHEEL": "Seleccionar volante",
+    "RADAR": "Radar",
+    "RADAR_RANGE": "Alcance del radar"
 }

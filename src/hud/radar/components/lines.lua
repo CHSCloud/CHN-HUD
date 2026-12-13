@@ -1,3 +1,4 @@
+local radarSettings = require("src.settings.tabs.radar.radarSettings")
 local lines = {}
 
 ---@param data radarData
@@ -53,7 +54,7 @@ end
 ---@param data radarData
 ---@param carSize vec2
 function lines.drawLines(data, carSize)
-    local thickness = 2
+    local thickness = 2 * radarSettings.store.radarScale
     local centerY = data.currentWindowSize.y / 2
 
     drawVerticalGradient(data, thickness)

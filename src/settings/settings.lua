@@ -8,6 +8,7 @@ local mapSettings = require("src.settings.tabs.mapSettings")
 local leaderboardSettings = require("src.settings.tabs.leaderboard.leaderboard")
 local tyresSettings = require("src.settings.tabs.tyres.tyresSettings")
 local fuelSettings = require("src.settings.tabs.fuel.fuelSettings")
+local radarSettings = require("src.settings.tabs.radar.radarSettings")
 
 local toggleButton = require("src.ui.buttons.toggleButton")
 local button = require("src.ui.buttons.button")
@@ -194,6 +195,7 @@ function settings.windowMain()
 	tab.item(id, language.get("MAP"), mapSettings.mapSettings)
 	tab.item(id, language.get("LEADERBOARD"), leaderboardSettings.leaderboardSettings)
 	tab.item(id, language.get("TYRES"), tyresSettings.tyresSettings)
+	tab.item(id, language.get("RADAR"), radarSettings.radarSettings)
 	tab.tabEnd(id)
 
 	local posResize

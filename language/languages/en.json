@@ -141,5 +141,7 @@
     "INVERT_GRAPH": "Invert graph",
     "PERIOD": "Period",
     "IMAGES": "Images",
-    "SELECT_WHEEL": "Select steering wheel"
+    "SELECT_WHEEL": "Select steering wheel",
+    "RADAR": "Radar",
+    "RADAR_RANGE": "Radar range"
 }

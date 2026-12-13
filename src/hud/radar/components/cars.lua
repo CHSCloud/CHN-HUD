@@ -1,3 +1,4 @@
+local radarSettings = require("src.settings.tabs.radar.radarSettings")
 local utils = require("common.utils")
 local rect = require("src.ui.background.rect")
 local cars = {}
@@ -9,7 +10,7 @@ local cars = {}
 ---@param distance number
 function cars.drawCar(data, pos, car, carSize, distance)
     if distance < 8 and car.index ~= 0 then
-        local init = 100
+        local init
         local final
         if pos.x > data.currentWindowSize.x / 2 then
             init = data.currentWindowSize.x / 2
