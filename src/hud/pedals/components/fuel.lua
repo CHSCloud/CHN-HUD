@@ -1,4 +1,5 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+
 local pedalsData = require("src.data.pedals.pedalsData")
 local fuel = {}
 
@@ -6,13 +7,13 @@ local fuel = {}
 ---@return string
 local function setFuel(data)
 	local fuel = ""
-	if pedalsSettings.store.fuelOption == 1 then
+	if generalPedalsSettings.store.fuelOption == 1 then
 		if SelectedFuel == 1 then
 			fuel = string.format("%.1fL", math.max(0, MY_CAR.fuel))
 		else
 			fuel = string.format("%.1fgal", math.max(0, MY_CAR.fuel * 0.264172))
 		end
-	elseif pedalsSettings.store.fuelOption == 2 then
+	elseif generalPedalsSettings.store.fuelOption == 2 then
 		local fuelPerLap
 		if MY_CAR.fuelPerLap > 0 then
 			fuelPerLap = MY_CAR.fuelPerLap
@@ -21,7 +22,7 @@ local function setFuel(data)
 		else
 			return string.format("--L")
 		end
-		
+
 		if SelectedFuel == 1 then
 			fuel = string.format("%.1fL", fuelPerLap)
 		else
@@ -57,26 +58,30 @@ function fuel.drawFuel(data)
 
 	local fuelString = setFuel(data)
 	local lenght = ui.measureDWriteText(fuelString, data.fontContentBottom).x
-	pedalsData.setPositionContentBorder(data, pedalsSettings.store.fuelPos, vec2(lenght + 25 * pedalsSettings.store.pedalsScale, 20 * pedalsSettings.store.pedalsScale))
+	pedalsData.setPositionContentBorder(
+	data,
+		generalPedalsSettings.store.fuelPos,
+		vec2(lenght + 25 * generalPedalsSettings.store.pedalsScale, 20 * generalPedalsSettings.store.pedalsScale)
+	)
 
-	ui.setCursor(data.contentPositions[pedalsSettings.store.fuelPos][1] + vec2(20 * pedalsSettings.store.pedalsScale))
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(20 * generalPedalsSettings.store.pedalsScale))
 	ui.dwriteTextAligned(
 		fuelString,
 		data.fontContentBottom,
 		ui.Alignment.Start,
 		ui.Alignment.Center,
-		vec2(lenght, 20):scale(pedalsSettings.store.pedalsScale),
+		vec2(lenght, 20):scale(generalPedalsSettings.store.pedalsScale),
 		false,
 		fuelColor
 	)
 
-	ui.setCursor(data.contentPositions[pedalsSettings.store.fuelPos][1] + vec2(0, 2):scale(pedalsSettings.store.pedalsScale))
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(0, 2):scale(generalPedalsSettings.store.pedalsScale))
 	if MY_CAR.fuel < 5.005 then
 		if (4 * TIMER) % 2 >= 1 then
-			ui.image("assets/pedals/Fuel.png", vec2(16, 16):scale(pedalsSettings.store.pedalsScale), fuelColor, ui.ImageFit.Fit)
+			ui.image("assets/pedals/Fuel.png", vec2(16, 16):scale(generalPedalsSettings.store.pedalsScale), fuelColor, ui.ImageFit.Fit)
 		end
 	else
-		ui.image("assets/pedals/Fuel.png", vec2(16, 16):scale(pedalsSettings.store.pedalsScale), fuelColor, ui.ImageFit.Fit)
+		ui.image("assets/pedals/Fuel.png", vec2(16, 16):scale(generalPedalsSettings.store.pedalsScale), fuelColor, ui.ImageFit.Fit)
 	end
 end
 

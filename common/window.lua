@@ -54,6 +54,7 @@ function window.init()
 end
 
 --- @param name string
+--- @return ac.AppWindowAccessor | nil
 function window.getWindow(name)
 	local data = window[name]
 	if data == nil then

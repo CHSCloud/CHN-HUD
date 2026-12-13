@@ -1,4 +1,6 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+local pedalsConfiguration = require("src.settings.tabs.pedals.pedalsConfiguration.pedalsConfigurationSettings")
+local telemetrySettings = require("src.settings.tabs.pedals.telemetry.telemetrySettings")
 local window = require("common.window")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local rect = require("src.ui.background.rect")
@@ -32,110 +34,100 @@ end
 
 function pedals.windowMain()
 	ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
-	data.fontBar = 15 * pedalsSettings.store.pedalsScale
-	data.fontBarInfinite = 25 * pedalsSettings.store.pedalsScale
-	data.fontContentBottom = 13 * pedalsSettings.store.pedalsScale
+	data.fontBar = 15 * generalPedalsSettings.store.pedalsScale
+	data.fontBarInfinite = 25 * generalPedalsSettings.store.pedalsScale
+	data.fontContentBottom = 13 * generalPedalsSettings.store.pedalsScale
 
-	data.barSize = vec2(20, 60) * pedalsSettings.store.pedalsScale
-	data.barSpace = 4 * pedalsSettings.store.pedalsScale
-	data.barLimitSize = vec2(20, 6) * pedalsSettings.store.pedalsScale
-	data.barMidleSize = vec2(20, 44) * pedalsSettings.store.pedalsScale
-	data.barPaddingMidle = 2 * pedalsSettings.store.pedalsScale
+	data.barSize = vec2(20, 60) * generalPedalsSettings.store.pedalsScale
+	data.barSpace = 4 * generalPedalsSettings.store.pedalsScale
+	data.barLimitSize = vec2(20, 6) * generalPedalsSettings.store.pedalsScale
+	data.barMidleSize = vec2(20, 44) * generalPedalsSettings.store.pedalsScale
+	data.barPaddingMidle = 2 * generalPedalsSettings.store.pedalsScale
 
 	pedalsData.resetContentPositions(data, data.currentWindowSize)
 
 	if
-		pedalsSettings.store.textBarsActive
+		pedalsConfiguration.store.textBarsActive
 		and data.contentMidle > 0
 		and (
-			pedalsSettings.store.clutchActive
-			or pedalsSettings.store.brakeActive
-			or pedalsSettings.store.throttleActive
-			or pedalsSettings.store.handbrakeActive
+			pedalsConfiguration.store.clutchActive
+			or pedalsConfiguration.store.brakeActive
+			or pedalsConfiguration.store.throttleActive
+			or pedalsConfiguration.store.handbrakeActive
 		)
 	then
-		data.contentTop = data.contentTop + 8 * pedalsSettings.store.pedalsScale
+		data.contentTop = data.contentTop + 8 * generalPedalsSettings.store.pedalsScale
 	end
 
 	data.currentWindowWidth = 0
 	data.currentWindowHeight = data.contentMidle + data.contentTop + data.contentBottom
 	data.contentMidle = 0
 
-	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, 10 * pedalsSettings.store.pedalsScale, 20)
+	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, 10 * generalPedalsSettings.store.pedalsScale, 20)
 
-	if pedalsSettings.store.telemetryActive and pedalsSettings.store.telemetryPos == 1 then
+	if telemetrySettings.store.telemetryActive and telemetrySettings.store.telemetryPos == 1 then
 		telemetry.drawTelemetry(data)
-		data.currentWindowWidth = pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
+		data.currentWindowWidth = telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
 	end
 
-	if pedalsSettings.store.gearActive then
+	if generalPedalsSettings.store.gearActive then
 		gear.drawGear(data)
 	else
 		data.fontGear = 0
 	end
 
-	if pedalsSettings.store.speedActive then
+	if generalPedalsSettings.store.speedActive then
 		speed.drawSpeed(data)
 	end
-	if pedalsSettings.store.gearActive or pedalsSettings.store.speedActive then
-		data.currentWindowWidth = data.currentWindowWidth + 60 * pedalsSettings.store.pedalsScale
+	if generalPedalsSettings.store.gearActive or generalPedalsSettings.store.speedActive then
+		data.currentWindowWidth = data.currentWindowWidth + 60 * generalPedalsSettings.store.pedalsScale
 	end
 
-	data.currentWindowWidth = data.currentWindowWidth + 7 * pedalsSettings.store.pedalsScale + data.barSpace
+	data.currentWindowWidth = data.currentWindowWidth + 7 * generalPedalsSettings.store.pedalsScale + data.barSpace
 
-	if pedalsSettings.store.clutchActive then
+	if pedalsConfiguration.store.clutchActive then
 		bars.drawClutch(data)
 	end
-
-	if pedalsSettings.store.brakeActive then
+	if pedalsConfiguration.store.brakeActive then
 		bars.drawBrake(data)
 	end
-
-	if pedalsSettings.store.throttleActive then
+	if pedalsConfiguration.store.throttleActive then
 		bars.drawAccelerator(data)
 	end
-
-	if pedalsSettings.store.handbrakeActive then
+	if pedalsConfiguration.store.handbrakeActive then
 		bars.drawHandbrake(data)
 	end
 
-	data.currentWindowWidth = data.currentWindowWidth + 7 * pedalsSettings.store.pedalsScale
+	data.currentWindowWidth = data.currentWindowWidth + 7 * generalPedalsSettings.store.pedalsScale
 
-	if pedalsSettings.store.wheelActive then
+	if generalPedalsSettings.store.wheelActive then
 		wheel.drawWheel(data)
 	end
-
-	if pedalsSettings.store.absActive and CAR.absModes ~= 0 then
+	if generalPedalsSettings.store.absActive and CAR.absModes ~= 0 then
 		abs.drawABS(data)
 	end
-
-	if pedalsSettings.store.brakeBiasActive then
+	if generalPedalsSettings.store.brakeBiasActive then
 		brakeBias.drawBrakeBias(data)
 	end
-
-	if pedalsSettings.store.fuelActive then
+	if generalPedalsSettings.store.fuelActive then
 		fuel.drawFuel(data)
 	end
-
-	if pedalsSettings.store.tractionControlActive and CAR.tractionControlModes ~= 0 then
+	if generalPedalsSettings.store.tractionControlActive and CAR.tractionControlModes ~= 0 then
 		tc.drawTC(data)
 	end
-
-	if pedalsSettings.store.drsActvationActive and CAR.drsPresent then
+	if generalPedalsSettings.store.drsActvationActive and CAR.drsPresent then
 		drs.drawDRSActivation(data)
 	end
-
-	if pedalsSettings.store.p2pActive and CAR.kersPresent then
+	if generalPedalsSettings.store.p2pActive and CAR.kersPresent then
 		p2p.drawP2p(data)
 	end
-
-	if pedalsSettings.store.rpmActive then
+	if generalPedalsSettings.store.rpmActive then
 		rpm.drawRpm(data)
 	end
 
-	if pedalsSettings.store.telemetryActive and pedalsSettings.store.telemetryPos == 2 then
+	if telemetrySettings.store.telemetryActive and telemetrySettings.store.telemetryPos == 2 then
 		telemetry.drawTelemetry(data)
-		data.currentWindowWidth = data.currentWindowWidth + pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
+		data.currentWindowWidth = data.currentWindowWidth + telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
 	end
 
 	if data.contentPositions[1][2] ~= vec2(0, 0) or data.contentPositions[2][2] ~= vec2(0, 0) or data.contentPositions[5][2] ~= vec2(0, 0) then
@@ -152,9 +144,9 @@ function pedals.windowMain()
 
 	local windowWidth = data.currentWindowWidth
 	local telemetryWidth = 0
-	if pedalsSettings.store.telemetryActive then
-		windowWidth = data.currentWindowWidth - pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
-		telemetryWidth = pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
+	if telemetrySettings.store.telemetryActive then
+		windowWidth = data.currentWindowWidth - telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
+		telemetryWidth = telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
 	end
 	if
 		windowWidth < (data.contentPositions[1][2].x + data.contentPositions[2][2].x + data.contentPositions[5][2].x)
@@ -167,10 +159,8 @@ function pedals.windowMain()
 	end
 
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight)
-
 	window.resize(data.currentWindowSize, "CHN Pedals")
-
-	pinCheckBox.main(pedalsSettings.store.pedalsScale, "CHN Pedals", window.getWindow("CHN Pedals"):pinned(), data.currentWindowSize)
+	pinCheckBox.main(generalPedalsSettings.store.pedalsScale, "CHN Pedals", window.getWindow("CHN Pedals"):pinned(), data.currentWindowSize)
 end
 
 return pedals

@@ -1,4 +1,4 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local pedalsSettings = require("src.settings.tabs.pedals.pedals")
 local pitLaneSettings = require("src.settings.tabs.pitLaneSettings")
 local sessionLapsSettings = require("src.settings.tabs.sessionLapsSettings")
 local startingLightsSettings = require("src.settings.tabs.startingLightsSettings")
@@ -85,9 +85,10 @@ local function verifyVersion()
 	end
 end
 
-local function geral()
+local function general()
 	local initPos = 80
-	settings.store.optionLanguage = droplist.main("##Language", language.get("LANGUAGE"), vec2(15, initPos), 160, settings.store.optionLanguage, language.languages)
+	settings.store.optionLanguage =
+	droplist.main("##Language", language.get("LANGUAGE"), vec2(15, initPos), 160, settings.store.optionLanguage, language.languages)
 	if settings.store.optionLanguage ~= language.getCurrentLanguage() then
 		language.setlanguage(settings.store.optionLanguage)
 	end
@@ -181,8 +182,8 @@ function settings.windowMain()
 
 	local id = "mainTab"
 	tab.tabStart(id, vec2(5, 25))
-	tab.item(id, language.get("GENERAL"), geral)
-	tab.item(id, language.get("PEDALS"), pedalsSettings.pedalsSettings)
+	tab.item(id, language.get("GENERAL"), general)
+	tab.item(id, language.get("PEDALS"), pedalsSettings.mainWindow)
 	tab.item(id, language.get("FUEL"), fuelSettings.fuelSettings)
 	tab.item(id, language.get("PIT_LANE"), pitLaneSettings.pitLaneSettings)
 	tab.item(id, language.get("SESSION_LAPS"), sessionLapsSettings.sessionLapsSettings)

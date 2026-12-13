@@ -1,4 +1,6 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+local telemetrySettings = require("src.settings.tabs.pedals.telemetry.telemetrySettings")
+
 local pedalsData = require("src.data.pedals.pedalsData")
 local utils = require("common.utils")
 
@@ -12,17 +14,17 @@ local function drawGraphDefault(telemetryData, parameter, color, min, max)
 	telemetryData[#telemetryData + 1] = utils.smoothValue(telemetryData[#telemetryData], parameter, 0.4)
 	table.remove(telemetryData, 1)
 
-	local lenght = (400 * pedalsSettings.store.pedalsScale) / pedalsSettings.store.telemetryPeriod
+	local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
 
 	ui.pathClear()
 	for i, value in ipairs(telemetryData) do
 		local xAxis = max.x - (#telemetryData - i) * lenght
 
 		if xAxis >= min.x then
-			ui.pathLineTo(vec2(xAxis, max.y - value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+			ui.pathLineTo(vec2(xAxis, max.y - value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 		end
 	end
-	ui.pathSmoothStroke(color, false, 2 * pedalsSettings.store.pedalsScale)
+	ui.pathSmoothStroke(color, false, 2 * generalPedalsSettings.store.pedalsScale)
 end
 
 ---@param telemetryData table
@@ -34,16 +36,16 @@ local function drawGraphDefaultInverted(telemetryData, parameter, color, min, ma
 	table.insert(telemetryData, 1, utils.smoothValue(telemetryData[1], parameter, 0.4))
 	table.remove(telemetryData, #telemetryData)
 
-	local lenght = (400 * pedalsSettings.store.pedalsScale) / pedalsSettings.store.telemetryPeriod
+	local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
 
 	ui.pathClear()
 	for i, value in ipairs(telemetryData) do
 		local xAxis = min.x + i * lenght
 		if xAxis < max.x then
-			ui.pathLineTo(vec2(xAxis, max.y - value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+			ui.pathLineTo(vec2(xAxis, max.y - value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 		end
 	end
-	ui.pathSmoothStroke(color, false, 2 * pedalsSettings.store.pedalsScale)
+	ui.pathSmoothStroke(color, false, 2 * generalPedalsSettings.store.pedalsScale)
 end
 
 ---@param telemetryData table
@@ -57,11 +59,11 @@ local function drawGraphBrake(telemetryData, parameter, color, min, max)
 	telemetryData[#telemetryData].absAction = false
 	table.remove(telemetryData, 1)
 
-	local lenght = (400 * pedalsSettings.store.pedalsScale) / pedalsSettings.store.telemetryPeriod
+	local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
 	if CAR.absInAction then
 		telemetryData[#telemetryData].absAction = true
 	end
-	if pedalsSettings.store.telemetryAbs then
+	if telemetrySettings.store.telemetryAbs then
 		local segmentStart = 1
 		local currentColor = telemetryData[1].absAction and COLOR.YELLOW or color
 
@@ -75,10 +77,10 @@ local function drawGraphBrake(telemetryData, parameter, color, min, max)
 					local xAxis = max.x - (#telemetryData - j) * lenght
 
 					if xAxis >= min.x then
-						ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+						ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 					end
 				end
-				ui.pathSmoothStroke(currentColor, false, 2 * pedalsSettings.store.pedalsScale)
+				ui.pathSmoothStroke(currentColor, false, 2 * generalPedalsSettings.store.pedalsScale)
 
 				segmentStart = i
 				currentColor = nextColor
@@ -90,20 +92,20 @@ local function drawGraphBrake(telemetryData, parameter, color, min, max)
 			local xAxis = max.x - (#telemetryData - j) * lenght
 
 			if xAxis >= min.x then
-				ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+				ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 			end
 		end
-		ui.pathSmoothStroke(currentColor, false, 2 * pedalsSettings.store.pedalsScale)
+		ui.pathSmoothStroke(currentColor, false, 2 * generalPedalsSettings.store.pedalsScale)
 	else
 		ui.pathClear()
 		for i, value in ipairs(telemetryData) do
 			local xAxis = max.x - (#telemetryData - i) * lenght
 
 			if xAxis >= min.x then
-				ui.pathLineTo(vec2(xAxis, max.y - value.value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+				ui.pathLineTo(vec2(xAxis, max.y - value.value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 			end
 		end
-		ui.pathSmoothStroke(color, false, 2 * pedalsSettings.store.pedalsScale)
+		ui.pathSmoothStroke(color, false, 2 * generalPedalsSettings.store.pedalsScale)
 	end
 end
 
@@ -118,11 +120,11 @@ local function drawGraphBrakeInverted(telemetryData, parameter, color, min, max)
 	telemetryData[1].absAction = false
 	table.remove(telemetryData, #telemetryData)
 
-	local lenght = (400 * pedalsSettings.store.pedalsScale) / pedalsSettings.store.telemetryPeriod
+	local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
 	if CAR.absInAction then
 		telemetryData[1].absAction = true
 	end
-	if pedalsSettings.store.telemetryAbs then
+	if telemetrySettings.store.telemetryAbs then
 		local segmentStart = 1
 		local currentColor = telemetryData[1].absAction and COLOR.YELLOW or color
 
@@ -136,10 +138,10 @@ local function drawGraphBrakeInverted(telemetryData, parameter, color, min, max)
 					local xAxis = min.x + j * lenght
 
 					if xAxis < max.x then
-						ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+						ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 					end
 				end
-				ui.pathSmoothStroke(currentColor, false, 2 * pedalsSettings.store.pedalsScale)
+				ui.pathSmoothStroke(currentColor, false, 2 * generalPedalsSettings.store.pedalsScale)
 
 				segmentStart = i
 				currentColor = nextColor
@@ -151,19 +153,19 @@ local function drawGraphBrakeInverted(telemetryData, parameter, color, min, max)
 			local xAxis = min.x + j * lenght
 
 			if xAxis < max.x then
-				ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+				ui.pathLineTo(vec2(xAxis, max.y - telemetryData[j].value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 			end
 		end
-		ui.pathSmoothStroke(currentColor, false, 2 * pedalsSettings.store.pedalsScale)
+		ui.pathSmoothStroke(currentColor, false, 2 * generalPedalsSettings.store.pedalsScale)
 	else
 		ui.pathClear()
 		for i, value in ipairs(telemetryData) do
 			local xAxis = min.x + i * lenght
 			if xAxis < max.x then
-				ui.pathLineTo(vec2(xAxis, max.y - value.value * (max.y - 10 * pedalsSettings.store.pedalsScale)))
+				ui.pathLineTo(vec2(xAxis, max.y - value.value * (max.y - 10 * generalPedalsSettings.store.pedalsScale)))
 			end
 		end
-		ui.pathSmoothStroke(color, false, 2 * pedalsSettings.store.pedalsScale)
+		ui.pathSmoothStroke(color, false, 2 * generalPedalsSettings.store.pedalsScale)
 	end
 end
 
@@ -179,13 +181,13 @@ local function drawGearShifts(data, min, max)
 
 	for i, value in ipairs(data.gearTelemetry) do
 		if value then
-			local lenght = (400 * pedalsSettings.store.pedalsScale) / pedalsSettings.store.telemetryPeriod
+			local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
 			local xAxis = max.x - (#data.gearTelemetry - i) * lenght
 
 			if xAxis >= min.x then
 				ui.drawRectFilled(
-					vec2(xAxis - 1 * pedalsSettings.store.pedalsScale, min.y),
-					vec2(xAxis + 1 * pedalsSettings.store.pedalsScale, max.y),
+					vec2(xAxis - 1 * generalPedalsSettings.store.pedalsScale, min.y),
+					vec2(xAxis + 1 * generalPedalsSettings.store.pedalsScale, max.y),
 					COLOR.WHITE
 				)
 			end
@@ -195,16 +197,16 @@ end
 
 ---@param data pedalsData
 function telemetry.drawTelemetry(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
-	if data.lastTelemetryPeriod ~= pedalsSettings.store.telemetryPeriod then
-		data.lastTelemetryPeriod = pedalsSettings.store.telemetryPeriod
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	if data.lastTelemetryPeriod ~= telemetrySettings.store.telemetryPeriod then
+		data.lastTelemetryPeriod = telemetrySettings.store.telemetryPeriod
 		pedalsData.remapTelemetry(data)
 	end
 
-	local min = vec2(data.currentWindowWidth + 5 * pedalsSettings.store.pedalsScale, 10 * pedalsSettings.store.pedalsScale)
+	local min = vec2(data.currentWindowWidth + 5 * generalPedalsSettings.store.pedalsScale, 10 * generalPedalsSettings.store.pedalsScale)
 	local max = vec2(
-		data.currentWindowWidth + pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale - 5 * pedalsSettings.store.pedalsScale,
-		data.currentWindowSize.y - 10 * pedalsSettings.store.pedalsScale
+		data.currentWindowWidth + telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale - 5 * generalPedalsSettings.store.pedalsScale,
+		data.currentWindowSize.y - 10 * generalPedalsSettings.store.pedalsScale
 	)
 
 	local totalHeight = max.y - min.y
@@ -216,7 +218,7 @@ function telemetry.drawTelemetry(data)
 		if i == 6 then
 			padding = 0
 		else
-			padding = 2 * pedalsSettings.store.pedalsScale
+			padding = 2 * generalPedalsSettings.store.pedalsScale
 		end
 
 		ui.drawRectFilled(init, init + vec2(rectWidth, rectHeight - padding), COLOR.GRAY_BG)
@@ -225,7 +227,7 @@ function telemetry.drawTelemetry(data)
 
 	local functionGraphDefault
 	local functionGraphBrake
-	if pedalsSettings.store.telemetryInverted then
+	if telemetrySettings.store.telemetryInverted then
 		functionGraphDefault = drawGraphDefaultInverted
 		functionGraphBrake = drawGraphBrakeInverted
 	else
@@ -233,23 +235,23 @@ function telemetry.drawTelemetry(data)
 		functionGraphBrake = drawGraphBrake
 	end
 
-	if pedalsSettings.store.telemetryGear then
+	if telemetrySettings.store.telemetryGear then
 		drawGearShifts(data, min, max)
 	end
 
-	if pedalsSettings.store.telemetryThrottle then
+	if telemetrySettings.store.telemetryThrottle then
 		functionGraphDefault(data.throttleTelemetry, CAR.gas, COLOR.GREEN, min, max)
 	end
 
-	if pedalsSettings.store.telemetryBrake then
+	if telemetrySettings.store.telemetryBrake then
 		functionGraphBrake(data.brakeTelemetry, CAR.brake, COLOR.RED, min, max)
 	end
 
-	if pedalsSettings.store.telemetryClucth then
+	if telemetrySettings.store.telemetryClucth then
 		functionGraphDefault(data.clutchTelemetry, 1 - CAR.clutch, COLOR.BLUE, min, max)
 	end
 
-	if pedalsSettings.store.telemetryHandbrake then
+	if telemetrySettings.store.telemetryHandbrake then
 		functionGraphDefault(data.handbrakeTelemetry, CAR.handbrake, COLOR.YELLOW, min, max)
 	end
 end

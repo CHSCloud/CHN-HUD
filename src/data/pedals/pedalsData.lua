@@ -1,4 +1,6 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local telemetrySettings = require("src.settings.tabs.pedals.telemetry.telemetrySettings")
+local pedalsSettings = telemetrySettings
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
 
 ---@class pedalsData
 ---@field currentWindowSize vec2
@@ -88,15 +90,15 @@ function pedalsData.new()
 		barMidleSize = nil,
 		barPaddingMidle = nil,
 		contentPositions = {},
-        ---@diagnostic disable-next-line: undefined-field
-        previousFuelPerLap = ac.storage(ac.getTrackName() .. ac.getCarID(0) .. "previousFuelPerLap", nil):get() or 0,
+		---@diagnostic disable-next-line: undefined-field
+		previousFuelPerLap = ac.storage(ac.getTrackName() .. ac.getCarID(0) .. "previousFuelPerLap", nil):get() or 0,
 		lapCount = 0,
-		throttleTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
-		brakeTelemetry = getEmptyTableBrake(pedalsSettings.store.telemetryPeriod),
-		clutchTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
-		handbrakeTelemetry = getEmptyTableDefault(pedalsSettings.store.telemetryPeriod),
-		gearTelemetry = getEmptyTableGear(pedalsSettings.store.telemetryPeriod),
-		lastTelemetryPeriod = pedalsSettings.store.telemetryPeriod,
+		throttleTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
+		brakeTelemetry = getEmptyTableBrake(telemetrySettings.store.telemetryPeriod),
+		clutchTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
+		handbrakeTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
+		gearTelemetry = getEmptyTableGear(telemetrySettings.store.telemetryPeriod),
+		lastTelemetryPeriod = telemetrySettings.store.telemetryPeriod,
 	}
 end
 ---@param tlb table
@@ -129,10 +131,10 @@ end
 
 ---@param data pedalsData
 function pedalsData.remapTelemetry(data)
-	resizeTelemetryDefault(data.throttleTelemetry, pedalsSettings.store.telemetryPeriod)
-	resizeTelemetryBrake(data.brakeTelemetry, pedalsSettings.store.telemetryPeriod)
-	resizeTelemetryDefault(data.clutchTelemetry, pedalsSettings.store.telemetryPeriod)
-	resizeTelemetryDefault(data.handbrakeTelemetry, pedalsSettings.store.telemetryPeriod)
+	resizeTelemetryDefault(data.throttleTelemetry, telemetrySettings.store.telemetryPeriod)
+	resizeTelemetryBrake(data.brakeTelemetry, telemetrySettings.store.telemetryPeriod)
+	resizeTelemetryDefault(data.clutchTelemetry, telemetrySettings.store.telemetryPeriod)
+	resizeTelemetryDefault(data.handbrakeTelemetry, telemetrySettings.store.telemetryPeriod)
 end
 
 ---@param data pedalsData
@@ -141,10 +143,10 @@ function pedalsData.resetContentPositions(data, windowSize)
 	local distanceLeft = 0
 	local distanceRight = windowSize.x
 	if pedalsSettings.store.telemetryActive and pedalsSettings.store.telemetryPos == 1 then
-		distanceLeft = pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale
+		distanceLeft = pedalsSettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
 	end
 	if pedalsSettings.store.telemetryActive and pedalsSettings.store.telemetryPos == 2 then
-		distanceRight = windowSize.x - (pedalsSettings.store.telemetryLenght * pedalsSettings.store.pedalsScale)
+		distanceRight = windowSize.x - (pedalsSettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale)
 	end
 	data.contentPositions = {
 		{ vec2(distanceLeft, 0), vec2(0, 0) },

@@ -1,20 +1,21 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+
 local pedalsData = require("src.data.pedals.pedalsData")
 local drs = {}
 
 ---@param data pedalsData
 function drs.drawDRSActivation(data)
-	local size = vec2(55, 22):scale(pedalsSettings.store.pedalsScale)
-	pedalsData.setPositionContentBorder(data, pedalsSettings.store.drsPos, size)
-	ui.setCursor(data.contentPositions[pedalsSettings.store.drsPos][1])
+	local size = vec2(55, 22):scale(generalPedalsSettings.store.pedalsScale)
+	pedalsData.setPositionContentBorder(data, generalPedalsSettings.store.drsPos, size)
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.drsPos][1])
 
-	ui.setCursor(data.contentPositions[pedalsSettings.store.drsPos][1] + vec2(24, 4):scale(pedalsSettings.store.pedalsScale))
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.drsPos][1] + vec2(24, 4):scale(generalPedalsSettings.store.pedalsScale))
 	ui.dwriteTextAligned(
 		"DRS",
-		11 * pedalsSettings.store.pedalsScale,
+		11 * generalPedalsSettings.store.pedalsScale,
 		ui.Alignment.Start,
 		ui.Alignment.Center,
-		vec2(30, 14):scale(pedalsSettings.store.pedalsScale),
+		vec2(30, 14):scale(generalPedalsSettings.store.pedalsScale),
 		false,
 		COLOR.WHITE
 	)
@@ -37,10 +38,10 @@ function drs.drawDRSActivation(data)
 		color = COLOR.GRAY_BG
 	end
 	ui.drawCircleFilled(
-		data.contentPositions[pedalsSettings.store.drsPos][1] + vec2(15, 11):scale(pedalsSettings.store.pedalsScale),
-		7 * pedalsSettings.store.pedalsScale,
+		data.contentPositions[generalPedalsSettings.store.drsPos][1] + vec2(15, 11):scale(generalPedalsSettings.store.pedalsScale),
+		7 * generalPedalsSettings.store.pedalsScale,
 		color,
-		20 * pedalsSettings.store.pedalsScale
+		20 * generalPedalsSettings.store.pedalsScale
 	)
 end
 

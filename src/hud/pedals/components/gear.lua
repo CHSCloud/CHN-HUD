@@ -1,4 +1,5 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+local pedalsSettings = generalPedalsSettings
 local gear = {}
 
 ---@param data pedalsData
@@ -6,7 +7,7 @@ local gear = {}
 local function animateGear(data, maxFontGear)
 	if data.fontGear < maxFontGear - 3 then
 		if (40 * TIMER) % 2 >= 1 then
-			data.fontGear = data.fontGear + 10 * pedalsSettings.store.pedalsScale
+			data.fontGear = data.fontGear + 10 * generalPedalsSettings.store.pedalsScale
 		end
 	else
 		data.fontGear = maxFontGear
@@ -15,7 +16,7 @@ end
 
 ---@param data pedalsData
 function gear.drawGear(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
 	if data.currentGear ~= CAR.gear then
 		data.fontGear = 0
 		data.currentGear = CAR.gear
@@ -27,27 +28,33 @@ function gear.drawGear(data)
 		gear = "R"
 	end
 
-	if pedalsSettings.store.speedActive then
-		animateGear(data, 40 * pedalsSettings.store.pedalsScale)
-		ui.setCursor(vec2(data.currentWindowWidth + 20 * pedalsSettings.store.pedalsScale, 11 * pedalsSettings.store.pedalsScale) + vec2(0, data.contentTop))
+	if generalPedalsSettings.store.speedActive then
+		animateGear(data, 40 * generalPedalsSettings.store.pedalsScale)
+		ui.setCursor(
+			vec2(data.currentWindowWidth + 20 * generalPedalsSettings.store.pedalsScale, 11 * generalPedalsSettings.store.pedalsScale)
+				+ vec2(0, data.contentTop)
+		)
 		ui.dwriteTextAligned(
 			gear,
 			data.fontGear,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(30, 30):scale(pedalsSettings.store.pedalsScale),
+			vec2(30, 30):scale(generalPedalsSettings.store.pedalsScale),
 			false,
 			COLOR.YELLOW_DARK
 		)
 	else
-		animateGear(data, 45 * pedalsSettings.store.pedalsScale)
-		ui.setCursor(vec2(data.currentWindowWidth + 20 * pedalsSettings.store.pedalsScale, 15 * pedalsSettings.store.pedalsScale) + vec2(0, data.contentTop))
+		animateGear(data, 45 * generalPedalsSettings.store.pedalsScale)
+		ui.setCursor(
+			vec2(data.currentWindowWidth + 20 * generalPedalsSettings.store.pedalsScale, 15 * generalPedalsSettings.store.pedalsScale)
+				+ vec2(0, data.contentTop)
+		)
 		ui.dwriteTextAligned(
 			gear,
 			data.fontGear,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(30, 40):scale(pedalsSettings.store.pedalsScale),
+			vec2(30, 40):scale(generalPedalsSettings.store.pedalsScale),
 			false,
 			COLOR.YELLOW_DARK
 		)

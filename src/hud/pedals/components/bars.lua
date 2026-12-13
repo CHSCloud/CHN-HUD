@@ -1,4 +1,5 @@
-local pedalsSettings = require("src.settings.tabs.pedalsSettings")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+local pedalsConfigurationSettings = require("src.settings.tabs.pedals.pedalsConfiguration.pedalsConfigurationSettings")
 local bars = {}
 
 ---@param data pedalsData
@@ -6,26 +7,26 @@ local bars = {}
 ---@param color rgbm
 ---@param posBar vec2
 local function drawBarText(data, value, color, posBar)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
 	if value < 98.99 then
-		ui.setCursor(vec2(data.currentWindowWidth, posBar.y - 17 * pedalsSettings.store.pedalsScale))
+		ui.setCursor(vec2(data.currentWindowWidth, posBar.y - 17 * generalPedalsSettings.store.pedalsScale))
 		ui.dwriteTextAligned(
 			string.format("%.0f", value),
 			data.fontBar,
 			ui.Alignment.Center,
 			ui.Alignment.Start,
-			vec2(20, 30):scale(pedalsSettings.store.pedalsScale),
+			vec2(20, 30):scale(generalPedalsSettings.store.pedalsScale),
 			false,
 			COLOR.WHITE
 		)
 	else
-		ui.setCursor(vec2(data.currentWindowWidth, posBar.y - 25 * pedalsSettings.store.pedalsScale))
+		ui.setCursor(vec2(data.currentWindowWidth, posBar.y - 25 * generalPedalsSettings.store.pedalsScale))
 		ui.dwriteTextAligned(
 			"∞",
 			data.fontBarInfinite,
 			ui.Alignment.Center,
 			ui.Alignment.Start,
-			vec2(20, 30):scale(pedalsSettings.store.pedalsScale),
+			vec2(20, 30):scale(generalPedalsSettings.store.pedalsScale),
 			false,
 			color
 		)
@@ -38,7 +39,7 @@ end
 ---@param color rgbm
 ---@param inverted boolean
 local function drawBarWithLimits(data, posBar, value, color, inverted)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
 	ui.drawRectFilled(posBar, posBar + data.barLimitSize, COLOR.GRAY_BG)
 
 	ui.drawRectFilled(
@@ -94,7 +95,7 @@ end
 ---@param color rgbm
 ---@param inverted boolean
 local function drawBarSimple(data, posBar, value, color, inverted)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
 	ui.drawRectFilled(posBar, posBar + data.barSize, COLOR.GRAY_BG)
 
 	if inverted then
@@ -106,14 +107,14 @@ end
 
 ---@param data pedalsData
 function bars.drawClutch(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
-	local posBar = vec2(data.currentWindowWidth, 6 * pedalsSettings.store.pedalsScale + data.contentTop)
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	local posBar = vec2(data.currentWindowWidth, 6 * generalPedalsSettings.store.pedalsScale + data.contentTop)
 
-	if pedalsSettings.store.textBarsActive then
+	if pedalsConfigurationSettings.store.textBarsActive then
 		drawBarText(data, 100 - CAR.clutch * 100, COLOR.BLUE, posBar)
 	end
 
-	if pedalsSettings.store.pedalLimitsLines then
+	if pedalsConfigurationSettings.store.pedalLimitsLines then
 		drawBarWithLimits(data, posBar, CAR.clutch, COLOR.BLUE, true)
 	else
 		drawBarSimple(data, posBar, CAR.clutch, COLOR.BLUE, true)
@@ -124,14 +125,14 @@ end
 
 ---@param data pedalsData
 function bars.drawBrake(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
-	local posBar = vec2(data.currentWindowWidth, 6 * pedalsSettings.store.pedalsScale + data.contentTop)
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	local posBar = vec2(data.currentWindowWidth, 6 * generalPedalsSettings.store.pedalsScale + data.contentTop)
 
-	if pedalsSettings.store.textBarsActive then
+	if pedalsConfigurationSettings.store.textBarsActive then
 		drawBarText(data, CAR.brake * 100, COLOR.RED_DARK, posBar)
 	end
 
-	if pedalsSettings.store.pedalLimitsLines then
+	if pedalsConfigurationSettings.store.pedalLimitsLines then
 		drawBarWithLimits(data, posBar, CAR.brake, COLOR.RED_DARK, false)
 	else
 		drawBarSimple(data, posBar, CAR.brake, COLOR.RED_DARK, false)
@@ -142,14 +143,14 @@ end
 
 ---@param data pedalsData
 function bars.drawAccelerator(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
-	local posBar = vec2(data.currentWindowWidth, 6 * pedalsSettings.store.pedalsScale + data.contentTop)
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	local posBar = vec2(data.currentWindowWidth, 6 * generalPedalsSettings.store.pedalsScale + data.contentTop)
 
-	if pedalsSettings.store.textBarsActive then
+	if pedalsConfigurationSettings.store.textBarsActive then
 		drawBarText(data, CAR.gas * 100, COLOR.GREEN, posBar)
 	end
 
-	if pedalsSettings.store.pedalLimitsLines then
+	if pedalsConfigurationSettings.store.pedalLimitsLines then
 		drawBarWithLimits(data, posBar, CAR.gas, COLOR.GREEN, false)
 	else
 		drawBarSimple(data, posBar, CAR.gas, COLOR.GREEN, false)
@@ -160,14 +161,14 @@ end
 
 ---@param data pedalsData
 function bars.drawHandbrake(data)
-	data.contentMidle = 73 * pedalsSettings.store.pedalsScale
-	local posBar = vec2(data.currentWindowWidth, 6 * pedalsSettings.store.pedalsScale + data.contentTop)
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	local posBar = vec2(data.currentWindowWidth, 6 * generalPedalsSettings.store.pedalsScale + data.contentTop)
 
-	if pedalsSettings.store.textBarsActive then
+	if pedalsConfigurationSettings.store.textBarsActive then
 		drawBarText(data, CAR.handbrake * 100, COLOR.YELLOW, posBar)
 	end
 
-	if pedalsSettings.store.pedalLimitsLines then
+	if pedalsConfigurationSettings.store.pedalLimitsLines then
 		drawBarWithLimits(data, posBar, CAR.handbrake, COLOR.YELLOW, false)
 	else
 		drawBarSimple(data, posBar, CAR.handbrake, COLOR.YELLOW, false)
