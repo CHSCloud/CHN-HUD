@@ -9,6 +9,7 @@ local sessionIndex = SIM.currentSessionIndex
 -- Utils
 local window = require("common.window")
 local language = require("language.language")
+local drivers = require("common.drivers")
 
 -- Settings
 local settings = require("src.settings.settings")
@@ -29,7 +30,7 @@ local fuel = require("src.hud.fuel.fuel")
 ---@Credits This function was inspired by the "call_protected_function" function from CMRT Complete HUD.
 ---@param func function
 local function callProtectedFunction(func)
-	xpcall(func, function (Error)
+	xpcall(func, function(Error)
 		ac.debug("Error in function: " .. Error, debug.traceback())
 	end)
 end
@@ -38,7 +39,7 @@ end
 local function initApps()
 	window.init()
 	language.loadTranslations()
-	
+
 	settings.init()
 	generalPedalsSettings.init()
 	pitLane.init()
@@ -54,14 +55,14 @@ local function initApps()
 end
 
 -- FUNÇÃO CHAMADA PARA RESTART DAS SESSÕES
-ac.onSessionStart(function (sessionIndex, restarted)
+ac.onSessionStart(function(sessionIndex, restarted)
 	callProtectedFunction(sessionLaps.onSessionStart)
 	callProtectedFunction(deltaBar.onSessionStart)
 	callProtectedFunction(pedals.onSessionStart)
 end)
 
 -- FUNÇÃO CHAMADA AO ENCERRAR O JOGO
-ac.onRelease(function (item)
+ac.onRelease(function(item)
 	fuel.onGameClone()
 end)
 
@@ -74,6 +75,7 @@ function script.update(dt)
 	MY_CAR = ac.getCar(0)
 	USER_UI = ac.getUI()
 
+	drivers.update()
 	if sessionIndex ~= SIM.currentSessionIndex then
 		sessionIndex = SIM.currentSessionIndex
 		callProtectedFunction(sessionLaps.onSessionStart)

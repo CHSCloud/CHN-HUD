@@ -23,41 +23,15 @@ function leaderboard.init()
 	table.clear(data.storedPositions)
 end
 
--- Atualiza a lista de jogadores
-local function updateDrivers()
-	table.clear(data.drivers)
-	for _, car in ac.iterateCars() do
-		table.insert(data.drivers, {
-			index = car.index,
-			name = string.sub(car:driverName(), 1, 15),
-			position = car.racePosition,
-			tyre = car:tyresName(),
-			lapCount = car.lapCount,
-			lastLapTime = car.previousLapTimeMs,
-			bestLapTime = car.bestLapTimeMs,
-			isConnected = car.isConnected,
-			isRetired = car.isRetired,
-			isRaceFinished = car.isRaceFinished,
-			isInPitlane = car.isInPitlane,
-			logoPath = ac.getFolder(ac.FolderID.ContentCars) .. "\\" .. ac.getCarID(car.index) .. "\\ui\\badge.png",
-			nationPath = ac.getFolder(ac.FolderID.Root) .. "\\content\\gui\\NationFlags\\" .. car:driverNationCode() .. ".png",
-		})
-	end
-	table.sort(data.drivers, function(a, b)
-		return a.position < b.position
-	end)
-end
-
 function leaderboard.windowMain()
 	ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
 	leaderboardData.setTitlesLeght(data)
-	updateDrivers()
 
 	data.posY = 0
 	data.posX = 0
 	local numPlayers = 0
 
-	for i, driver in ipairs(data.drivers) do
+	for i, driver in ipairs(Drivers) do
 		if SIM.isSessionStarted then
 			if data.storedPositions[driver.index] == nil then
 				data.storedPositions[driver.index] = {
@@ -133,7 +107,7 @@ function leaderboard.windowMain()
 					overtaking.drawOvertaking(data, driver.index, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale))
 				elseif index == contentLeaderboardSettings.store.statusPos then
 					status.drawDriverStatus(
-					data,
+						data,
 						statusText,
 						statusColor,
 						vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale)

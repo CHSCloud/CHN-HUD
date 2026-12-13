@@ -1,7 +1,6 @@
 local language = require("language.language")
 
 ---@class leaderboardData
----@field drivers table[]
 ---@field storedPositions table
 ---@field currentWindowSize vec2
 ---@field statusTexts string[]
@@ -22,7 +21,6 @@ local leaderboardData = {}
 ---@return leaderboardData
 function leaderboardData.new()
 	return {
-		drivers = {},
 		storedPositions = {},
 		currentWindowSize = vec2(),
 		statusTexts = { "OFF", "RET", "END", "PIT" },

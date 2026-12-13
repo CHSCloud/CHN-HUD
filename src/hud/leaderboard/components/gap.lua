@@ -11,10 +11,10 @@ local gap = {}
 function gap.drawGap(data, driver, pos, color)
 	if contentLeaderboardSettings.store.gapActive then
 		ui.setCursor(pos)
-		local gap = ac.getGapBetweenCars(driver.index, data.drivers[1].index)
+		local gap = ac.getGapBetweenCars(driver.index, Drivers[1].index)
 		local gapText
 		local fontSize = 18 * generalLeaderboardSettings.store.leaderboardScale
-		local intervalLaps = data.drivers[1].lapCount - driver.lapCount
+		local intervalLaps = Drivers[1].lapCount - driver.lapCount
 
 		if driver.position ~= 1 then
 			if (intervalLaps > 0 and gap > 100) or intervalLaps > 1 then

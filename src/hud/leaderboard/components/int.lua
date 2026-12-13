@@ -13,10 +13,10 @@ function int.drawInt(data, driver, pos, color)
 		ui.setCursor(pos)
 		local intText
 		local fontSize = 18 * generalLeaderboardSettings.store.leaderboardScale
-		local intervalLaps = data.drivers[1].lapCount - driver.lapCount
+		local intervalLaps = Drivers[1].lapCount - driver.lapCount
 
 		if driver.position ~= 1 then
-			local int = ac.getGapBetweenCars(driver.index, data.drivers[driver.position - 1].index)
+			local int = ac.getGapBetweenCars(driver.index, Drivers[driver.position - 1].index)
 			if (intervalLaps > 0 and int > 100) or intervalLaps > 1 then
 				intText = string.format("%d Lap", intervalLaps)
 			else
