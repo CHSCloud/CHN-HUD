@@ -42,6 +42,7 @@ local onlineVersion = nil
 local isTabUpdateActive = false
 
 COLOR = {
+	TRANSPARENT = rgbm(1, 1, 1, 0),
 	RED = rgbm.from0255(255, 0, 0, 1),
 	RED_DARK = rgbm.from0255(200, 0, 0, 1),
 	GREEN = rgbm.from0255(90, 212, 51, 1),

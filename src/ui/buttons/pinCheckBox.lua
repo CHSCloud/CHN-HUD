@@ -14,6 +14,7 @@ local lenghts = {
 	["CHN Map"] = 0,
 	["CHN Leaderboard"] = 0,
 	["CHN Tyres"] = 0,
+	["CHN Radar"] = 0,
 }
 
 --- @param pos vec2

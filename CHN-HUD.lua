@@ -26,6 +26,7 @@ local deltaBar = require("src.hud.deltaBar.deltaBar")
 local leaderboard = require("src.hud.leaderboard.leaderboard")
 local tyres = require("src.hud.tyres.tyres")
 local fuel = require("src.hud.fuel.fuel")
+local radar = require("src.hud.radar.radar")
 
 ---@Credits This function was inspired by the "call_protected_function" function from CMRT Complete HUD.
 ---@param func function
@@ -52,6 +53,7 @@ local function initApps()
 	leaderboard.init()
 	tyres.init()
 	fuel.init()
+	radar.init()
 end
 
 -- FUNÇÃO CHAMADA PARA RESTART DAS SESSÕES
@@ -148,4 +150,9 @@ end
 -- TELA DO COMBUSTÍVEL
 function WindowFuel()
 	callProtectedFunction(fuel.windowMain)
+end
+
+-- TELA DO RADAR
+function WindowRadar()
+	callProtectedFunction(radar.windowMain)
 end

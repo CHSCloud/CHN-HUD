@@ -17,6 +17,7 @@ local pinStorage = ac.storage({
 	["CHN Map"] = false,
 	["CHN Leaderboard"] = false,
 	["CHN Tyres"] = false,
+	["CHN Radar"] = false,
 })
 
 local windowNames = {
@@ -30,6 +31,7 @@ local windowNames = {
 	"CHN Map",
 	"CHN Leaderboard",
 	"CHN Tyres",
+	"CHN Radar",
 }
 
 ---@Credits This function was inspired by the "settings.init()" function from CMRT Complete HUD.
