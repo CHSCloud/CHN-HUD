@@ -205,7 +205,9 @@ function telemetry.drawTelemetry(data)
 
 	local min = vec2(data.currentWindowWidth + 5 * generalPedalsSettings.store.pedalsScale, 10 * generalPedalsSettings.store.pedalsScale)
 	local max = vec2(
-		data.currentWindowWidth + telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale - 5 * generalPedalsSettings.store.pedalsScale,
+		data.currentWindowWidth
+		+ telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
+			- 5 * generalPedalsSettings.store.pedalsScale,
 		data.currentWindowSize.y - 10 * generalPedalsSettings.store.pedalsScale
 	)
 
@@ -247,7 +249,7 @@ function telemetry.drawTelemetry(data)
 		functionGraphBrake(data.brakeTelemetry, CAR.brake, COLOR.RED, min, max)
 	end
 
-	if telemetrySettings.store.telemetryClucth then
+	if telemetrySettings.store.telemetryClutch then
 		functionGraphDefault(data.clutchTelemetry, 1 - CAR.clutch, COLOR.BLUE, min, max)
 	end
 

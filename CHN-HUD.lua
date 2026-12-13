@@ -6,10 +6,15 @@ USER_UI = ac.getUI()
 local isAppsInit = false
 local sessionIndex = SIM.currentSessionIndex
 
+-- Utils
 local window = require("common.window")
 local language = require("language.language")
+
+-- Settings
 local settings = require("src.settings.settings")
-local pedalsSettings = require("src.settings.tabs.pedals.pedals")
+local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
+
+-- APPS
 local pitLane = require("src.hud.pitLane.pitLane")
 local pedals = require("src.hud.pedals.pedals")
 local sessionLaps = require("src.hud.sessionLaps.sessionLaps")
@@ -35,7 +40,7 @@ local function initApps()
 	language.loadTranslations()
 	
 	settings.init()
-	pedalsSettings.init()
+	generalPedalsSettings.init()
 	pitLane.init()
 	pedals.init()
 	sessionLaps.init()

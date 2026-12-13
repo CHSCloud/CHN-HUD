@@ -99,20 +99,20 @@ function telemetrySettings.mainWindow()
 			telemetrySettings.store.telemetryGear = not telemetrySettings.store.telemetryGear
 		end
 
-		posYTelemetry = posYTelemetry + 25
+		posYTelemetry = posYTelemetry + 50
 		ui.dwriteDrawText(language.get("PEDALS"), 12, vec2(posXTelemetry - 5, posYTelemetry - 20), COLOR.WHITE)
 		if toggleButton.main("telemetryThrottle", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryThrottle, language.get("THROTTLE")) then
 			telemetrySettings.store.telemetryThrottle = not telemetrySettings.store.telemetryThrottle
 		end
-		
+
 		posYTelemetry = posYTelemetry + 25
 		if toggleButton.main("telemetryBrake", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryBrake, language.get("BRAKE")) then
 			telemetrySettings.store.telemetryBrake = not telemetrySettings.store.telemetryBrake
 		end
 
 		posYTelemetry = posYTelemetry + 25
-		if toggleButton.main("telemetryClutch", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryClucth, language.get("CLUTCH")) then
-			telemetrySettings.store.telemetryClucth = not telemetrySettings.store.telemetryClucth
+		if toggleButton.main("telemetryClutch", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryClutch, language.get("CLUTCH")) then
+			telemetrySettings.store.telemetryClutch = not telemetrySettings.store.telemetryClutch
 		end
 
 		posYTelemetry = posYTelemetry + 25
