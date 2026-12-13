@@ -1,4 +1,5 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
 local lap = {}
 
 -- Desenha contagem de voltas
@@ -6,14 +7,14 @@ local lap = {}
 ---@param lap number
 ---@param pos vec2
 function lap.drawLapCount(data, lap, pos, color)
-	if leaderboardSettings.store.lapCountActive then
+	if contentLeaderboardSettings.store.lapCountActive then
 		ui.setCursor(pos)
 		ui.dwriteTextAligned(
 			tostring(lap + 1),
-			18 * leaderboardSettings.store.leaderboardScale,
+			18 * generalLeaderboardSettings.store.leaderboardScale,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.lapCountLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.lapCountLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)
@@ -26,7 +27,7 @@ end
 ---@param time number
 ---@param pos vec2
 function lap.drawLastLap(data, time, pos, color)
-	if leaderboardSettings.store.lastLapLeaderboardActive then
+	if contentLeaderboardSettings.store.lastLapLeaderboardActive then
 		local lastLapText
 		if time == 0 then
 			lastLapText = "-:--.---"
@@ -39,10 +40,10 @@ function lap.drawLastLap(data, time, pos, color)
 		ui.setCursor(pos)
 		ui.dwriteTextAligned(
 			lastLapText,
-			20 * leaderboardSettings.store.leaderboardScale,
+			20 * generalLeaderboardSettings.store.leaderboardScale,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.lastLapLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.lastLapLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)
@@ -55,7 +56,7 @@ end
 ---@param time number
 ---@param pos vec2
 function lap.drawBestLap(data, time, pos, color)
-	if leaderboardSettings.store.bestLapLeaderboardActive then
+	if contentLeaderboardSettings.store.bestLapLeaderboardActive then
 		local bestLapText
 		if time == 0 then
 			bestLapText = "-:--.---"
@@ -68,10 +69,10 @@ function lap.drawBestLap(data, time, pos, color)
 		ui.setCursor(pos)
 		ui.dwriteTextAligned(
 			bestLapText,
-			20 * leaderboardSettings.store.leaderboardScale,
+			20 * generalLeaderboardSettings.store.leaderboardScale,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.bestLapLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.bestLapLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)

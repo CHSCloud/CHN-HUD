@@ -1,4 +1,6 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
+
 local tyres = {}
 
 -- Desenha tipo de pneu
@@ -6,14 +8,14 @@ local tyres = {}
 ---@param tyreName string
 ---@param pos vec2
 function tyres.drawTyre(data, tyreName, pos, color)
-	if leaderboardSettings.store.tyreActive then
+	if contentLeaderboardSettings.store.tyreActive then
 		ui.setCursor(pos)
 		ui.dwriteTextAligned(
 			tyreName,
-			18 * leaderboardSettings.store.leaderboardScale,
+			18 * generalLeaderboardSettings.store.leaderboardScale,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.tyreLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.tyreLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)

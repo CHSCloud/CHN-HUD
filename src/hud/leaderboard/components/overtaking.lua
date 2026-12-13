@@ -1,4 +1,5 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
 local overtaking = {}
 
 -- Desenha setas de ultrapassagem
@@ -6,7 +7,7 @@ local overtaking = {}
 ---@param driverIndex number
 ---@param pos vec2
 function overtaking.drawOvertaking(data, driverIndex, pos)
-	if leaderboardSettings.store.overtakeArrowsActive then
+	if contentLeaderboardSettings.store.overtakeArrowsActive then
 		local overtakingText
 		local space = vec2(0, 0)
 		local color = COLOR.WHITE
@@ -19,7 +20,7 @@ function overtaking.drawOvertaking(data, driverIndex, pos)
 				local diff = data.storedPositions[driverIndex].lastPos - data.storedPositions[driverIndex].currentPos
 				if diff ~= 0 then
 					overtakingText = tostring(math.abs(diff))
-					space = vec2(15):scale(leaderboardSettings.store.leaderboardScale)
+					space = vec2(15):scale(generalLeaderboardSettings.store.leaderboardScale)
 					local rotation
 					if diff > 0 then
 						color = COLOR.GREEN
@@ -31,8 +32,8 @@ function overtaking.drawOvertaking(data, driverIndex, pos)
 					ui.beginRotation()
 					ui.drawImage(
 						"assets/leaderboard/arrow.png",
-						pos + vec2(14, 6):scale(leaderboardSettings.store.leaderboardScale),
-						pos + vec2(28, 27):scale(leaderboardSettings.store.leaderboardScale),
+						pos + vec2(14, 6):scale(generalLeaderboardSettings.store.leaderboardScale),
+						pos + vec2(28, 27):scale(generalLeaderboardSettings.store.leaderboardScale),
 						color
 					)
 					ui.endRotation(rotation)
@@ -52,10 +53,10 @@ function overtaking.drawOvertaking(data, driverIndex, pos)
 		ui.setCursor(pos + space)
 		ui.dwriteTextAligned(
 			overtakingText,
-			20 * leaderboardSettings.store.leaderboardScale,
+			20 * generalLeaderboardSettings.store.leaderboardScale,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.overtakingLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.overtakingLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)

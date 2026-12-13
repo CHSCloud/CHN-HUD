@@ -1,6 +1,7 @@
 local window = require("common.window")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
 local leaderboardData = require("src.data.leaderboard.leaderboardData")
 
 local position = require("src.hud.leaderboard.components.position")
@@ -73,11 +74,11 @@ function leaderboard.windowMain()
 			end
 		end
 
-		if i == 1 and leaderboardSettings.store.titlesActive then
+		if i == 1 and contentLeaderboardSettings.store.titlesActive then
 			titles.drawTitles(data)
 		end
 
-		if i <= leaderboardSettings.store.numDrivers or (leaderboardSettings.store.focusedCarActive and driver.index == SIM.focusedCar) then
+		if i <= generalLeaderboardSettings.store.numDrivers or (contentLeaderboardSettings.store.focusedCarActive and driver.index == SIM.focusedCar) then
 			numPlayers = numPlayers + 1
 
 			local color = COLOR.WHITE
@@ -111,37 +112,42 @@ function leaderboard.windowMain()
 				numPlayers,
 				driver.position,
 				driver.name,
-				vec2(data.posX, data.posY):scale(leaderboardSettings.store.leaderboardScale),
+				vec2(data.posX, data.posY):scale(generalLeaderboardSettings.store.leaderboardScale),
 				color
 			)
 
 			for index = 1, 8, 1 do
-				if index == leaderboardSettings.store.tyrePos then
-					tyres.drawTyre(data, driver.tyre, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.lapCountPos then
-					laps.drawLapCount(data, driver.lapCount, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.lastLapPos then
-					laps.drawLastLap(data, driver.lastLapTime, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.bestLapPos then
-					laps.drawBestLap(data, driver.bestLapTime, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.gapPos then
-					gap.drawGap(data, driver, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.intPos then
-					int.drawInt(data, driver, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale), color)
-				elseif index == leaderboardSettings.store.overtakeArrowsPos then
-					overtaking.drawOvertaking(data, driver.index, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale))
-				elseif index == leaderboardSettings.store.statusPos then
-					status.drawDriverStatus(data, statusText, statusColor, vec2(data.posX, data.posY + 2.5):scale(leaderboardSettings.store.leaderboardScale))
+				if index == contentLeaderboardSettings.store.tyrePos then
+					tyres.drawTyre(data, driver.tyre, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.lapCountPos then
+					laps.drawLapCount(data, driver.lapCount, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.lastLapPos then
+					laps.drawLastLap(data, driver.lastLapTime, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.bestLapPos then
+					laps.drawBestLap(data, driver.bestLapTime, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.gapPos then
+					gap.drawGap(data, driver, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.intPos then
+					int.drawInt(data, driver, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale), color)
+				elseif index == contentLeaderboardSettings.store.overtakeArrowsPos then
+					overtaking.drawOvertaking(data, driver.index, vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale))
+				elseif index == contentLeaderboardSettings.store.statusPos then
+					status.drawDriverStatus(
+					data,
+						statusText,
+						statusColor,
+						vec2(data.posX, data.posY + 2.5):scale(generalLeaderboardSettings.store.leaderboardScale)
+					)
 				end
 			end
 
 			data.posY = data.posY + 35
-			data.currentWindowSize = vec2(data.posX, data.posY) * leaderboardSettings.store.leaderboardScale
+			data.currentWindowSize = vec2(data.posX, data.posY) * generalLeaderboardSettings.store.leaderboardScale
 		end
 	end
 
 	window.resize(data.currentWindowSize, "CHN Leaderboard")
-	pinCheckBox.main(leaderboardSettings.store.leaderboardScale, "CHN Leaderboard", window.getWindow("CHN Leaderboard"):pinned(), data.currentWindowSize)
+	pinCheckBox.main(generalLeaderboardSettings.store.leaderboardScale, "CHN Leaderboard", window.getWindow("CHN Leaderboard"):pinned(), data.currentWindowSize)
 end
 
 return leaderboard

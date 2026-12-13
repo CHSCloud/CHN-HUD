@@ -1,4 +1,3 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
 local language = require("language.language")
 
 ---@class leaderboardData

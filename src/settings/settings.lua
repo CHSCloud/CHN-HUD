@@ -5,7 +5,7 @@ local startingLightsSettings = require("src.settings.tabs.startingLights.startin
 local sessionFlagsSettings = require("src.settings.tabs.sessionFlags.sessionFlagsSettings")
 local deltaBarSettings = require("src.settings.tabs.deltaBar.deltaBarSettings")
 local mapSettings = require("src.settings.tabs.mapSettings")
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local leaderboardSettings = require("src.settings.tabs.leaderboard.leaderboard")
 local tyresSettings = require("src.settings.tabs.tyres.tyresSettings")
 local fuelSettings = require("src.settings.tabs.fuel.fuelSettings")
 

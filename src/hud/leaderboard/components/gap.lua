@@ -1,4 +1,5 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
 
 local gap = {}
 
@@ -8,11 +9,11 @@ local gap = {}
 ---@param pos vec2
 ---@param color rgbm
 function gap.drawGap(data, driver, pos, color)
-	if leaderboardSettings.store.gapActive then
+	if contentLeaderboardSettings.store.gapActive then
 		ui.setCursor(pos)
 		local gap = ac.getGapBetweenCars(driver.index, data.drivers[1].index)
 		local gapText
-		local fontSize = 18 * leaderboardSettings.store.leaderboardScale
+		local fontSize = 18 * generalLeaderboardSettings.store.leaderboardScale
 		local intervalLaps = data.drivers[1].lapCount - driver.lapCount
 
 		if driver.position ~= 1 then
@@ -28,7 +29,7 @@ function gap.drawGap(data, driver, pos, color)
 					end
 				else
 					gapText = " ∞"
-					fontSize = 25 * leaderboardSettings.store.leaderboardScale
+					fontSize = 25 * generalLeaderboardSettings.store.leaderboardScale
 				end
 			end
 		else
@@ -41,7 +42,7 @@ function gap.drawGap(data, driver, pos, color)
 			fontSize,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.gapLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.gapLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)

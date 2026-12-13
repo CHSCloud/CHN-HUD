@@ -1,4 +1,5 @@
-local leaderboardSettings = require("src.settings.tabs.leaderboardSettings")
+local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
+local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
 
 local int = {}
 
@@ -8,10 +9,10 @@ local int = {}
 ---@param pos vec2
 ---@param color rgbm
 function int.drawInt(data, driver, pos, color)
-	if leaderboardSettings.store.intActive then
+	if contentLeaderboardSettings.store.intActive then
 		ui.setCursor(pos)
 		local intText
-		local fontSize = 18 * leaderboardSettings.store.leaderboardScale
+		local fontSize = 18 * generalLeaderboardSettings.store.leaderboardScale
 		local intervalLaps = data.drivers[1].lapCount - driver.lapCount
 
 		if driver.position ~= 1 then
@@ -28,7 +29,7 @@ function int.drawInt(data, driver, pos, color)
 					end
 				else
 					intText = " ∞"
-					fontSize = 25 * leaderboardSettings.store.leaderboardScale
+					fontSize = 25 * generalLeaderboardSettings.store.leaderboardScale
 				end
 			end
 		else
@@ -41,7 +42,7 @@ function int.drawInt(data, driver, pos, color)
 			fontSize,
 			ui.Alignment.Center,
 			ui.Alignment.Center,
-			vec2(data.intLenght, 30):scale(leaderboardSettings.store.leaderboardScale),
+			vec2(data.intLenght, 30):scale(generalLeaderboardSettings.store.leaderboardScale),
 			false,
 			color
 		)
