@@ -121,7 +121,7 @@ function leaderboard.windowMain()
 	end
 
 	window.resize(data.currentWindowSize, "CHN Leaderboard")
-	pinCheckBox.main(generalLeaderboardSettings.store.leaderboardScale, "CHN Leaderboard", window.getWindow("CHN Leaderboard"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Leaderboard", window.getWindow("CHN Leaderboard"):pinned(), data.currentWindowSize)
 end
 
 return leaderboard

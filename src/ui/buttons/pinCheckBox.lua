@@ -3,6 +3,7 @@ local language = require("language.language")
 local pinCheckBox = {}
 
 local maxLenght = 20
+local scale = 1
 
 local lenghts = {
 	["CHN Pedals"] = 0,
@@ -18,11 +19,10 @@ local lenghts = {
 }
 
 --- @param pos vec2
---- @param scale number
 --- @param nameWindow string
 --- @param isPinned boolean
 --- @return boolean
-local function checkBox(pos, scale, nameWindow, isPinned)
+local function checkBox(pos, nameWindow, isPinned)
 	ui.drawRectFilled(pos, pos + vec2(lenghts[nameWindow], maxLenght):scale(scale), COLOR.GRAY_BG, 2 * scale)
 
 	if isPinned and lenghts[nameWindow] == maxLenght then
@@ -56,11 +56,10 @@ local function checkBox(pos, scale, nameWindow, isPinned)
 	return false
 end
 
---- @param scale number
 --- @param nameWindow string
 --- @param isPinned boolean
 --- @param windowSize vec2
-function pinCheckBox.main(scale, nameWindow, isPinned, windowSize)
+function pinCheckBox.main(nameWindow, isPinned, windowSize)
 	if window.isMouseInWindow(ui.mouseLocalPos(), 0, windowSize.x, 0, windowSize.y) then
 		if ui.mouseClicked(ui.MouseButton.Right) then
 			window.pinWindow(nameWindow)
@@ -75,7 +74,7 @@ function pinCheckBox.main(scale, nameWindow, isPinned, windowSize)
 		end
 
 		window.resize(windowSize + vec2((maxLenght + 3) * scale, 0), nameWindow)
-		if checkBox(vec2(windowSize.x + 2 * scale, windowSize.y / 2 - (maxLenght * scale) / 2), scale, nameWindow, isPinned) then
+		if checkBox(vec2(windowSize.x + 2 * scale, windowSize.y / 2 - (maxLenght * scale) / 2), nameWindow, isPinned) then
 			window.resize(windowSize + vec2((maxLenght + 100) * scale), nameWindow)
 		end
 	else

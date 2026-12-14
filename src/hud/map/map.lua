@@ -158,7 +158,7 @@ function map.windowMain()
 		players.drawPlayers(data)
 	end
 	window.resize(data.currentWindowSize, "CHN Map")
-	pinCheckBox.main(mapSettings.store.mapScale * 1.5, "CHN Map", window.getWindow("CHN Map"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Map", window.getWindow("CHN Map"):pinned(), data.currentWindowSize)
 end
 
 return map

@@ -70,7 +70,7 @@ function fuel.drawFuel(data)
 		data.fontContentBottom,
 		ui.Alignment.Start,
 		ui.Alignment.Center,
-		vec2(lenght, 20):scale(generalPedalsSettings.store.pedalsScale),
+		vec2(lenght + 40, 20):scale(generalPedalsSettings.store.pedalsScale),
 		false,
 		fuelColor
 	)

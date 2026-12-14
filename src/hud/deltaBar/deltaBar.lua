@@ -157,12 +157,7 @@ function deltaBar.windowMain()
 	ui.popDWriteFont()
 
 	window.resize(vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale), "CHN Delta Bar")
-	pinCheckBox.main(
-		deltaBarSettings.store.deltaBarScale,
-		"CHN Delta Bar",
-		window.getWindow("CHN Delta Bar"):pinned(),
-		vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale)
-	)
+	pinCheckBox.main("CHN Delta Bar", window.getWindow("CHN Delta Bar"):pinned(), vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale))
 end
 
 return deltaBar

@@ -30,7 +30,7 @@ function sessionLapsSettings.sessionLapsSettings()
 		vec2(20, initPos),
 		250,
 		sessionLapsSettings.store.sessionLapsScale,
-		0.7,
+		0.5,
 		3
 	)
 

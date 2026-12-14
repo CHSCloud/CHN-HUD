@@ -60,7 +60,7 @@ function sessionLaps.windowMain()
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight * sessionLapsSettings.store.sessionLapsScale)
 
 	window.resize(data.currentWindowSize, "CHN Session Laps")
-	pinCheckBox.main(sessionLapsSettings.store.sessionLapsScale, "CHN Session Laps", window.getWindow("CHN Session Laps"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Session Laps", window.getWindow("CHN Session Laps"):pinned(), data.currentWindowSize)
 end
 
 return sessionLaps

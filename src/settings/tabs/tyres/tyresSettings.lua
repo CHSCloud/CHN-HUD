@@ -26,7 +26,7 @@ function tyresSettings.tyresSettings()
 	local pos = vec2(20, 75)
 
 	tyresSettings.store.tyresScale =
-		slider.main(language.get("SIZE"), string.format("%.2f", tyresSettings.store.tyresScale), pos, 250, tyresSettings.store.tyresScale, 0.7, 3)
+		slider.main(language.get("SIZE"), string.format("%.2f", tyresSettings.store.tyresScale), pos, 250, tyresSettings.store.tyresScale, 0.4, 3)
 
 	pos.y = pos.y + 35
 

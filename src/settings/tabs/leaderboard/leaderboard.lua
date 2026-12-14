@@ -8,12 +8,8 @@ local leaderboardSettings = {}
 function leaderboardSettings.leaderboardSettings()
 	local id = "leaderTab"
 	tab.tabStart(id, vec2(5, 52))
-	tab.item(id, language.get("GENERAL"), function()
-		generalLeaderboardSettings.mainWindow()
-	end)
-	tab.item(id, language.get("CONTENT"), function()
-		contentLeaderboardSettings.mainWindow()
-	end)
+	tab.item(id, language.get("GENERAL"), generalLeaderboardSettings.mainWindow)
+	tab.item(id, language.get("CONTENT"), contentLeaderboardSettings.mainWindow)
 	tab.tabEnd(id)
 end
 

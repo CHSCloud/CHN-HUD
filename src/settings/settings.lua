@@ -174,13 +174,11 @@ function settings.windowCloseSettings()
 end
 
 function settings.windowMain()
-	WindowSettingsSize = ui.windowSize()
+	WindowSettingsSize = ui.windowSize() + ui.windowContentSize()
 	ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
-	if window.isMouseInWindow(ui.mouseLocalPos(), 0, WindowSettingsSize.x, 0, WindowSettingsSize.y) then
-		rect.drawRectRounded(vec2(0, 22), WindowSettingsSize, rgbm.from0255(18, 21, 29, 0.85), 10, 20, ui.CornerFlags.Bottom)
-	else
-		rect.drawRectRounded(vec2(0, 22), WindowSettingsSize, rgbm.from0255(18, 21, 29, 0.85), 10, 20)
-	end
+	
+	rect.drawRectRounded(vec2(0, 22), WindowSettingsSize, rgbm.from0255(18, 21, 29, 0.85), 0 ,0)
+	
 
 	local id = "mainTab"
 	tab.tabStart(id, vec2(5, 25))

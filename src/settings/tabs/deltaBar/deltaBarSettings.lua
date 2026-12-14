@@ -26,7 +26,7 @@ function deltaBarSettings.deltaBarSettings()
 		vec2(20, initPos),
 		250,
 		deltaBarSettings.store.deltaBarScale,
-		0.7,
+		0.3,
 		2
 	)
 

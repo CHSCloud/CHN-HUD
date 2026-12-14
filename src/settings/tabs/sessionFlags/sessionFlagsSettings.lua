@@ -25,7 +25,7 @@ function sessionFlagsSettings.sessionFlagsSettings()
 		vec2(20, initPos),
 		250,
 		sessionFlagsSettings.store.sessionFlagsScale,
-		0.7,
+		0.5,
 		3
 	)
 

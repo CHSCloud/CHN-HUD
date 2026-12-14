@@ -26,7 +26,7 @@ function generalLeaderboardSettings.mainWindow()
 		vec2(20, posY),
 		250,
 		generalLeaderboardSettings.store.leaderboardScale,
-		0.7,
+		0.5,
 		2
 	)
 	posY = posY + 50

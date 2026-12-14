@@ -160,7 +160,7 @@ function pedals.windowMain()
 
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight)
 	window.resize(data.currentWindowSize, "CHN Pedals")
-	pinCheckBox.main(generalPedalsSettings.store.pedalsScale, "CHN Pedals", window.getWindow("CHN Pedals"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Pedals", window.getWindow("CHN Pedals"):pinned(), data.currentWindowSize)
 end
 
 return pedals

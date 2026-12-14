@@ -69,7 +69,7 @@ function sessionFlags.windowMain()
 	end
 
 	window.resize(data.currentWindowSize, "CHN Session Flags")
-	pinCheckBox.main(1, "CHN Session Flags", window.getWindow("CHN Session Flags"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Session Flags", window.getWindow("CHN Session Flags"):pinned(), data.currentWindowSize)
 end
 
 return sessionFlags

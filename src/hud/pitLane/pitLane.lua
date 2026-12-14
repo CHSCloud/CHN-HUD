@@ -65,7 +65,7 @@ function pitLane.windowMain()
 
 	window.resize(data.currentWindowSize, "CHN Pit Lane")
 
-	pinCheckBox.main(pitLaneSettings.store.pitLaneScale, "CHN Pit Lane", window.getWindow("CHN Pit Lane"):pinned(), data.currentWindowSize)
+	pinCheckBox.main("CHN Pit Lane", window.getWindow("CHN Pit Lane"):pinned(), data.currentWindowSize)
 end
 
 return pitLane

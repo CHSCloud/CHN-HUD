@@ -26,7 +26,7 @@ function startingLightsSettings.startingLightsSettings()
 		vec2(20, initPos),
 		250,
 		startingLightsSettings.store.startingLightsScale,
-		0.7,
+		0.5,
 		3
 	)
 

@@ -525,7 +525,7 @@ function generalPedalsSettings.mainWindow()
 		vec2(20, initPos),
 		250,
 		generalPedalsSettings.store.pedalsScale,
-		0.7,
+		0.5,
 		3
 	)
 

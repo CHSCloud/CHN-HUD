@@ -48,12 +48,7 @@ function startingLights.windowMain()
 	elseif SettingsActive then
 		settingsActive.drawSettingsActive(data)
 	end
-	pinCheckBox.main(
-		startingLightsSettings.store.startingLightsScale,
-		"CHN Starting Lights",
-		window.getWindow("CHN Starting Lights"):pinned(),
-		vec2(data.currentWindowWidth, data.currentWindowHeight)
-	)
+	pinCheckBox.main("CHN Starting Lights", window.getWindow("CHN Starting Lights"):pinned(), vec2(data.currentWindowWidth, data.currentWindowHeight))
 end
 
 return startingLights
