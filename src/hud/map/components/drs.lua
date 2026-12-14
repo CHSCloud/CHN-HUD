@@ -1,5 +1,5 @@
 local utils = require("common.utils")
-local mapSettings = require("src.settings.tabs.mapSettings")
+local featuresMapSettings = require("src.settings.tabs.map.features.featuresMapSettings")
 
 local drs = {}
 
@@ -27,7 +27,7 @@ function drs.drawDRS(data, thickness)
 		init = init + data.canvasCenter
 		local final = center - dir * thickness
 		final = final + data.canvasCenter
-		ui.drawLine(init, final, mapSettings.store.colorDRS, 6)
+		ui.drawLine(init, final, featuresMapSettings.store.colorDRS, 6)
 
 		-- Final
 		left = utils.rotateVec(
@@ -48,7 +48,7 @@ function drs.drawDRS(data, thickness)
 		init = init + data.canvasCenter
 		final = center - dir * thickness
 		final = final + data.canvasCenter
-		ui.drawLine(init, final, mapSettings.store.colorDRS, 6)
+		ui.drawLine(init, final, featuresMapSettings.store.colorDRS, 6)
 	end
 end
 

@@ -4,7 +4,7 @@ local sessionLapsSettings = require("src.settings.tabs.sessionLaps.sessionLapsSe
 local startingLightsSettings = require("src.settings.tabs.startingLights.startingLightsSettings")
 local sessionFlagsSettings = require("src.settings.tabs.sessionFlags.sessionFlagsSettings")
 local deltaBarSettings = require("src.settings.tabs.deltaBar.deltaBarSettings")
-local mapSettings = require("src.settings.tabs.mapSettings")
+local mapSettings = require("src.settings.tabs.map.map")
 local leaderboardSettings = require("src.settings.tabs.leaderboard.leaderboard")
 local tyresSettings = require("src.settings.tabs.tyres.tyresSettings")
 local fuelSettings = require("src.settings.tabs.fuel.fuelSettings")
@@ -90,7 +90,7 @@ end
 local function general()
 	local initPos = 80
 	settings.store.optionLanguage =
-	droplist.main("##Language", language.get("LANGUAGE"), vec2(15, initPos), 160, settings.store.optionLanguage, language.languages)
+		droplist.main("##Language", language.get("LANGUAGE"), vec2(15, initPos), 160, settings.store.optionLanguage, language.languages)
 	if settings.store.optionLanguage ~= language.getCurrentLanguage() then
 		language.setlanguage(settings.store.optionLanguage)
 	end
@@ -176,9 +176,8 @@ end
 function settings.windowMain()
 	WindowSettingsSize = ui.windowSize() + ui.windowContentSize()
 	ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
-	
-	rect.drawRectRounded(vec2(0, 22), WindowSettingsSize, rgbm.from0255(18, 21, 29, 0.85), 0 ,0)
-	
+
+	rect.drawRectRounded(vec2(0, 22), WindowSettingsSize, rgbm.from0255(18, 21, 29, 0.85), 0, 0)
 
 	local id = "mainTab"
 	tab.tabStart(id, vec2(5, 25))
@@ -275,9 +274,9 @@ function settings.windowMain()
 				2
 			)
 		end
-		posResize = WindowSettingsSize - vec2(45, 65) + vec2(0, ui.getScrollY())
+		posResize = ui.windowSize() - vec2(45, 65) + vec2(0, ui.getScrollY())
 	else
-		posResize = WindowSettingsSize - vec2(45, 45) + vec2(0, ui.getScrollY())
+		posResize = ui.windowSize() - vec2(45, 45) + vec2(0, ui.getScrollY())
 	end
 
 	if window.isMouseInWindow(ui.mouseLocalPos(), posResize.x - 5, posResize.x + 25, posResize.y - 5, posResize.y + 25) then

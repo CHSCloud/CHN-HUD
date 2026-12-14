@@ -1,4 +1,5 @@
-local mapSettings = require("src.settings.tabs.mapSettings")
+local trackMapSettings = require("src.settings.tabs.map.track.trackMapSettings")
+local sectionsMapSettings = require("src.settings.tabs.map.sections.sectionsMapSettings")
 local utils = require("common.utils")
 local sections = {}
 
@@ -30,17 +31,17 @@ function sections.resizeWindowMap(data)
 	local textPosition
 	local lenght
 	local borderMap = 2
-	if mapSettings.store.borderLenght > 0 then
-		borderMap = mapSettings.store.borderLenght
+	if trackMapSettings.store.borderLenght > 0 then
+		borderMap = trackMapSettings.store.borderLenght
 	end
-	if not mapSettings.store.focus then
-		local ratio = (data.baseWindowSize.y * mapSettings.store.mapScale) / data.canvasSize.y
+	if not trackMapSettings.store.focus then
+		local ratio = (data.baseWindowSize.y * trackMapSettings.store.mapScale) / data.canvasSize.y
 		scale = data.canvasScale * ratio
-		lenght = mapSettings.store.sectionsLenght * 2
-		if mapSettings.store.sectionsType == 1 then
+		lenght = sectionsMapSettings.store.sectionsLenght * 2
+		if sectionsMapSettings.store.sectionsType == 1 then
 			for i = 1, #data.trackSections, 1 do
 				local posRotated
-				local textLenght = (vec2(lenght, lenght) / 2) * mapSettings.store.mapScale
+				local textLenght = (vec2(lenght, lenght) / 2) * trackMapSettings.store.mapScale
 				if data.trackSections[i].position == 1 then
 					posRotated = utils.rotateVec(
 						vec2((data.trackSections[i].center.x - data.trackCenterX) * scale, (data.trackSections[i].center.y - data.trackCenterY) * scale),
@@ -53,7 +54,7 @@ function sections.resizeWindowMap(data)
 					)
 					local dir = (data.trackSections[i].right - data.trackSections[i].left):normalize()
 					dir = utils.rotateVec(dir, data.angle)
-					posRotated = posRotated + dir * (mapSettings.store.trackLenght / 2 + borderMap + lenght / 4) * mapSettings.store.mapScale
+					posRotated = posRotated + dir * (trackMapSettings.store.trackLenght / 2 + borderMap + lenght / 4) * trackMapSettings.store.mapScale
 				else
 					posRotated = utils.rotateVec(
 						vec2((data.trackSections[i].right.x - data.trackCenterX) * scale, (data.trackSections[i].right.y - data.trackCenterY) * scale),
@@ -61,7 +62,7 @@ function sections.resizeWindowMap(data)
 					)
 					local dir = (data.trackSections[i].left - data.trackSections[i].right):normalize()
 					dir = utils.rotateVec(dir, data.angle)
-					posRotated = posRotated + dir * (mapSettings.store.trackLenght / 2 + borderMap + lenght / 4) * mapSettings.store.mapScale
+					posRotated = posRotated + dir * (trackMapSettings.store.trackLenght / 2 + borderMap + lenght / 4) * trackMapSettings.store.mapScale
 				end
 				textPosition = data.windowCenter + posRotated
 				resizeWithText(data, textPosition - textLenght, textPosition + textLenght)
@@ -71,8 +72,8 @@ function sections.resizeWindowMap(data)
 		else
 			for i = 1, #data.trackSections, 1 do
 				local longestText, count = utils.findLongestWord(data.trackSections[i].name)
-				local textLenght = ui.measureDWriteText(longestText, (lenght / 2) * mapSettings.store.mapScale) + vec2(5) * mapSettings.store.mapScale
-				textLenght = textLenght + vec2(0, textLenght.y * count) + vec2(0, 5) * mapSettings.store.mapScale
+				local textLenght = ui.measureDWriteText(longestText, (lenght / 2) * trackMapSettings.store.mapScale) + vec2(5) * trackMapSettings.store.mapScale
+				textLenght = textLenght + vec2(0, textLenght.y * count) + vec2(0, 5) * trackMapSettings.store.mapScale
 				local posRotated
 				local dir = vec2(0, 0)
 				if data.trackSections[i].position == 1 then
@@ -102,7 +103,7 @@ function sections.resizeWindowMap(data)
 					distance = utils.remapInterval(dir.x, -1, 0, 1, textLenght.x / 20)
 				end
 				local centerText = posRotated
-					+ dir * (textLenght.x / (2 * distance) + ((mapSettings.store.trackLenght + borderMap) / 2) * mapSettings.store.mapScale)
+					+ dir * (textLenght.x / (2 * distance) + ((trackMapSettings.store.trackLenght + borderMap) / 2) * trackMapSettings.store.mapScale)
 				textPosition = data.windowCenter + centerText - textLenght / 2
 				resizeWithText(data, textPosition, textPosition + textLenght)
 
@@ -111,9 +112,9 @@ function sections.resizeWindowMap(data)
 		end
 	else
 		scale = data.canvasScale
-		local ratio = data.canvasSize.y / (data.baseWindowSize.y * mapSettings.store.mapScale)
-		lenght = (mapSettings.store.sectionsLenght * 2) * ratio * mapSettings.store.mapScale
-		if mapSettings.store.sectionsType == 1 then
+		local ratio = data.canvasSize.y / (data.baseWindowSize.y * trackMapSettings.store.mapScale)
+		lenght = (sectionsMapSettings.store.sectionsLenght * 2) * ratio * trackMapSettings.store.mapScale
+		if sectionsMapSettings.store.sectionsType == 1 then
 			local textLenght = (vec2(lenght, lenght) / 2)
 			for i = 1, #data.trackSections, 1 do
 				local posRotated
@@ -129,7 +130,7 @@ function sections.resizeWindowMap(data)
 					)
 					local dir = (data.trackSections[i].right - data.trackSections[i].left):normalize()
 					dir = utils.rotateVec(dir, data.angle)
-					posRotated = posRotated + dir * (mapSettings.store.trackLenght / 2 + borderMap + textLenght.x)
+					posRotated = posRotated + dir * (trackMapSettings.store.trackLenght / 2 + borderMap + textLenght.x)
 				else
 					posRotated = utils.rotateVec(
 						vec2((data.trackSections[i].right.x - data.trackCenterX) * scale, (data.trackSections[i].right.y - data.trackCenterY) * scale),
@@ -137,7 +138,7 @@ function sections.resizeWindowMap(data)
 					)
 					local dir = (data.trackSections[i].left - data.trackSections[i].right):normalize()
 					dir = utils.rotateVec(dir, data.angle)
-					posRotated = posRotated + dir * (mapSettings.store.trackLenght / 2 + borderMap + textLenght.x)
+					posRotated = posRotated + dir * (trackMapSettings.store.trackLenght / 2 + borderMap + textLenght.x)
 				end
 				posRotated = data.canvasCenter + posRotated
 				textPosition = posRotated
@@ -176,7 +177,7 @@ function sections.resizeWindowMap(data)
 				else
 					distance = utils.remapInterval(dir.x, -1, 0, 1, textLenght.x / 30)
 				end
-				local centerText = posRotated + dir * (textLenght.x / (2 * distance) + (mapSettings.store.trackLenght + borderMap))
+				local centerText = posRotated + dir * (textLenght.x / (2 * distance) + (trackMapSettings.store.trackLenght + borderMap))
 				textPosition = data.canvasCenter + centerText - textLenght / 2
 
 				data.trackSections[i].namePosition = textPosition
@@ -191,18 +192,18 @@ function sections.drawTrackSections(data)
 	local scale
 	local textLenght
 	local lenght
-	if mapSettings.store.focus then
-		scale = data.canvasSize.y / (data.baseWindowSize.y * mapSettings.store.mapScale)
-		lenght = (mapSettings.store.sectionsLenght * 2) * mapSettings.store.mapScale
+	if trackMapSettings.store.focus then
+		scale = data.canvasSize.y / (data.baseWindowSize.y * trackMapSettings.store.mapScale)
+		lenght = (sectionsMapSettings.store.sectionsLenght * 2) * trackMapSettings.store.mapScale
 	else
-		scale = mapSettings.store.mapScale
-		lenght = mapSettings.store.sectionsLenght * 2
+		scale = trackMapSettings.store.mapScale
+		lenght = sectionsMapSettings.store.sectionsLenght * 2
 	end
-	if mapSettings.store.sectionsType == 1 then
+	if sectionsMapSettings.store.sectionsType == 1 then
 		textLenght = (vec2(lenght, lenght) / 2) * scale
 		for i = 1, #data.trackSections, 1 do
 			local position = data.trackSections[i].namePosition + data.offset
-			ui.drawCircleFilled(position, textLenght.x, mapSettings.store.sectionsBgColor, 20)
+			ui.drawCircleFilled(position, textLenght.x, sectionsMapSettings.store.sectionsBgColor, 20)
 			ui.setCursor(position - textLenght / 2)
 			ui.dwriteTextAligned(
 				data.trackSections[i].number,
@@ -211,7 +212,7 @@ function sections.drawTrackSections(data)
 				ui.Alignment.Center,
 				textLenght,
 				false,
-				mapSettings.store.sectionsTextColor
+				sectionsMapSettings.store.sectionsTextColor
 			)
 		end
 	else
@@ -221,7 +222,7 @@ function sections.drawTrackSections(data)
 				local textLenght = ui.measureDWriteText(longestText, (lenght / 2) * scale) + vec2(5) * scale
 				textLenght = textLenght + vec2(0, textLenght.y * count) + vec2(0, 5) * scale
 				local position = data.trackSections[i].namePosition + data.offset
-				ui.drawRectFilled(position, position + textLenght, mapSettings.store.sectionsBgColor, 3 * mapSettings.store.mapScale)
+				ui.drawRectFilled(position, position + textLenght, sectionsMapSettings.store.sectionsBgColor, 3 * trackMapSettings.store.mapScale)
 				ui.setCursor(position)
 				ui.dwriteTextAligned(
 					data.trackSections[i].name:gsub("\n$", ""),
@@ -230,7 +231,7 @@ function sections.drawTrackSections(data)
 					ui.Alignment.Center,
 					textLenght,
 					false,
-					mapSettings.store.sectionsTextColor
+					sectionsMapSettings.store.sectionsTextColor
 				)
 			end
 		end

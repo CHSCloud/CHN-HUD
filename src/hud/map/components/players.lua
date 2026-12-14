@@ -1,4 +1,5 @@
-local mapSettings = require("src.settings.tabs.mapSettings")
+local trackMapSettings = require("src.settings.tabs.map.track.trackMapSettings")
+local playersMapSettings = require("src.settings.tabs.map.players.playersMapSettings")
 local utils = require("common.utils")
 local players = {}
 
@@ -28,18 +29,18 @@ function players.drawPlayers(data)
 	local center
 	local enemiesLenght
 	local focusedCarLenght
-	if not mapSettings.store.focus then
-		local ratio = (data.baseWindowSize.y * mapSettings.store.mapScale) / data.canvasSize.y
+	if not trackMapSettings.store.focus then
+		local ratio = (data.baseWindowSize.y * trackMapSettings.store.mapScale) / data.canvasSize.y
 		scale = data.canvasScale * ratio
 		center = data.windowCenter
-		enemiesLenght = mapSettings.store.enemiesLenght * mapSettings.store.mapScale
-		focusedCarLenght = mapSettings.store.focusedCarLenght * mapSettings.store.mapScale
+		enemiesLenght = playersMapSettings.store.enemiesLenght * trackMapSettings.store.mapScale
+		focusedCarLenght = playersMapSettings.store.focusedCarLenght * trackMapSettings.store.mapScale
 	else
 		scale = data.canvasScale
 		center = data.canvasCenter
-		local ratio = data.canvasSize.y / (data.baseWindowSize.y * mapSettings.store.mapScale)
-		enemiesLenght = mapSettings.store.enemiesLenght * ratio * mapSettings.store.mapScale
-		focusedCarLenght = mapSettings.store.focusedCarLenght * ratio * mapSettings.store.mapScale
+		local ratio = data.canvasSize.y / (data.baseWindowSize.y * trackMapSettings.store.mapScale)
+		enemiesLenght = playersMapSettings.store.enemiesLenght * ratio * trackMapSettings.store.mapScale
+		focusedCarLenght = playersMapSettings.store.focusedCarLenght * ratio * trackMapSettings.store.mapScale
 	end
 	for _, car in ac.iterateCars.leaderboard() do
 		if car.index ~= SIM.focusedCar then
@@ -48,13 +49,13 @@ function players.drawPlayers(data)
 					data,
 					car,
 					enemiesLenght / 1.5,
-					mapSettings.store.colorEnemies - rgbm(0, 0, 0, 0.2),
-					mapSettings.store.colorExternalEnemies - rgbm(0, 0, 0, 0.2),
+					playersMapSettings.store.colorEnemies - rgbm(0, 0, 0, 0.2),
+					playersMapSettings.store.colorExternalEnemies - rgbm(0, 0, 0, 0.2),
 					center,
 					scale
 				)
 			else
-				drawPlayer(data, car, enemiesLenght, mapSettings.store.colorEnemies, mapSettings.store.colorExternalEnemies, center, scale)
+				drawPlayer(data, car, enemiesLenght, playersMapSettings.store.colorEnemies, playersMapSettings.store.colorExternalEnemies, center, scale)
 			end
 		end
 	end
@@ -67,13 +68,13 @@ function players.drawPlayers(data)
 			data,
 			car,
 			focusedCarLenght / 1.5,
-			mapSettings.store.colorFocusedCar - rgbm(0, 0, 0, 0.2),
-			mapSettings.store.colorExternalFocusedCar,
+			playersMapSettings.store.colorFocusedCar - rgbm(0, 0, 0, 0.2),
+			playersMapSettings.store.colorExternalFocusedCar,
 			center,
 			scale
 		)
 	else
-		drawPlayer(data, car, focusedCarLenght, mapSettings.store.colorFocusedCar, mapSettings.store.colorExternalFocusedCar, center, scale)
+		drawPlayer(data, car, focusedCarLenght, playersMapSettings.store.colorFocusedCar, playersMapSettings.store.colorExternalFocusedCar, center, scale)
 	end
 end
 

@@ -1,4 +1,5 @@
-local mapSettings = require("src.settings.tabs.mapSettings")
+local trackMapSettings = require("src.settings.tabs.map.track.trackMapSettings")
+local sectionsMapSettings = require("src.settings.tabs.map.sections.sectionsMapSettings")
 local utils = require("common.utils")
 
 ---@class mapData
@@ -138,11 +139,13 @@ function mapData.initMap(data)
 		sum = sum + (currentPoint.x * nextPoint.z - nextPoint.x * currentPoint.z)
 	end
 	if sum > 0 then
-		mapSettings.isClockwise = true
+		trackMapSettings.isClockwise = true
+	else
+		trackMapSettings.isClockwise = false
 	end
 
 	-- Carregando seções do mapa
-	data.trackSections = mapSettings.loadSectionsINI()
+	data.trackSections = sectionsMapSettings.loadSectionsINI()
 
 	-- Comprimento da pista
 	data.trackLength = math.distance(data.minPos, data.maxPos)
