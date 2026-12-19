@@ -6,7 +6,7 @@ local sessionStarting = {}
 --- @param data startingLightsData
 function sessionStarting.drawSessionStarting(data)
 	-- Background
-	rect.drawPillFilled(vec2(0, 0), vec2(data.currentWindowWidth, data.currentWindowHeight), WindowsColor, data.polygons)
+	rect.drawPillFilled(vec2(0, 0), vec2(data.currentWindowWidth, data.currentWindowHeight), WINDOWS_COLOR, data.polygons)
 	rect.drawPillStroke(
 		vec2(data.distanceBorder, data.distanceBorder),
 		vec2(data.currentWindowWidth - data.distanceBorder, data.currentWindowHeight - data.distanceBorder),

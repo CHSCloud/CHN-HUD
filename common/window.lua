@@ -1,5 +1,19 @@
 local window = {}
 
+local windowNames = {
+	WINDOW_NAMES.settings,
+	WINDOW_NAMES.pedals,
+	WINDOW_NAMES.pitLane,
+	WINDOW_NAMES.sessionLaps,
+	WINDOW_NAMES.startingLights,
+	WINDOW_NAMES.sessionFlags,
+	WINDOW_NAMES.deltaBar,
+	WINDOW_NAMES.map,
+	WINDOW_NAMES.leaderboard,
+	WINDOW_NAMES.tyres,
+	WINDOW_NAMES.radar,
+}
+
 local defaultValues = {
 	pinAllApps = false,
 }
@@ -7,32 +21,18 @@ local defaultValues = {
 window.store = ac.storage(defaultValues)
 
 local pinStorage = ac.storage({
-	["CHN Settings"] = false,
-	["CHN Pedals"] = false,
-	["CHN Pit Lane"] = false,
-	["CHN Session Laps"] = false,
-	["CHN Starting Lights"] = false,
-	["CHN Session Flags"] = false,
-	["CHN Delta Bar"] = false,
-	["CHN Map"] = false,
-	["CHN Leaderboard"] = false,
-	["CHN Tyres"] = false,
-	["CHN Radar"] = false,
+	[WINDOW_NAMES.settings] = false,
+	[WINDOW_NAMES.pedals] = false,
+	[WINDOW_NAMES.pitLane] = false,
+	[WINDOW_NAMES.sessionLaps] = false,
+	[WINDOW_NAMES.startingLights] = false,
+	[WINDOW_NAMES.sessionFlags] = false,
+	[WINDOW_NAMES.deltaBar] = false,
+	[WINDOW_NAMES.map] = false,
+	[WINDOW_NAMES.leaderboard] = false,
+	[WINDOW_NAMES.tyres] = false,
+	[WINDOW_NAMES.radar] = false,
 })
-
-local windowNames = {
-	"CHN Settings",
-	"CHN Pedals",
-	"CHN Pit Lane",
-	"CHN Session Laps",
-	"CHN Starting Lights",
-	"CHN Session Flags",
-	"CHN Delta Bar",
-	"CHN Map",
-	"CHN Leaderboard",
-	"CHN Tyres",
-	"CHN Radar",
-}
 
 ---@Credits This function was inspired by the "settings.init()" function from CMRT Complete HUD.
 function window.init()
@@ -44,7 +44,7 @@ function window.init()
 				if all[i].name ~= nil then
 					win = ac.accessAppWindow(all[i].name)
 					if win ~= nil then
-						if all[i].title ~= "CHN Settings" then
+						if all[i].title ~= WINDOW_NAMES.settings then
 							win:setPinned(pinStorage[all[i].title])
 						end
 						window[windowNames[j]] = win
@@ -116,7 +116,7 @@ end
 function window.pinAllApps(pin)
 	window.store.pinAllApps = pin
 	for _, name in ipairs(windowNames) do
-		if name ~= "CHN Settings" then
+		if name ~= WINDOW_NAMES.settings then
 			window.getWindow(name):setPinned(pin)
 		end
 	end

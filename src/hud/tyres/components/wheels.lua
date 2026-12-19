@@ -32,7 +32,7 @@ end
 local function drawWheel(lutData, wheel, pos, initTemp, finalTemp)
 	local color
 	color = getColorByTemperature(lutData, wheel.tyreInsideTemperature, initTemp, finalTemp, COLOR.BLUE, COLOR.GREEN, COLOR.RED)
-	rect.drawRectRounded(pos, pos + vec2(14, 70):scale(tyresSettings.store.tyresScale), color, 50 * tyresSettings.store.tyresScale,20, ui.CornerFlags.Left)
+	rect.drawRectRounded(pos, pos + vec2(14, 70):scale(tyresSettings.store.tyresScale), color, 50 * tyresSettings.store.tyresScale, 20, ui.CornerFlags.Left)
 
 	color = getColorByTemperature(lutData, wheel.tyreMiddleTemperature, initTemp, finalTemp, COLOR.BLUE, COLOR.GREEN, COLOR.RED)
 	ui.drawRectFilled(pos + vec2(16):scale(tyresSettings.store.tyresScale), pos + vec2(30, 70):scale(tyresSettings.store.tyresScale), color)
@@ -157,7 +157,7 @@ function wheels.drawWheelInfo(data, pos, index)
 			local tyreCoreColor =
 				getColorByTemperature(data.thermal[index + 1].lutData, wheel.tyreCoreTemperature, initTemp, finalTemp, COLOR.BLUE_SKY, COLOR.GREEN, COLOR.RED)
 			local tempString
-			if SelectedTemperature == 1 then
+			if SELECTED_TEMPERATURE == 1 then
 				tempString = string.format("%0.f ºC", wheel.tyreCoreTemperature)
 			else
 				tempString = string.format("%0.f ºF", wheel.tyreCoreTemperature * 9 / 5 + 32)

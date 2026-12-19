@@ -36,7 +36,7 @@ function sessionFlags.windowMain()
 
 	data.flagLenght = vec2(data.lenght, data.lenght) * sessionFlagsSettings.store.sessionFlagsScale
 	--Bandeira branca window
-	if SettingsActive then
+	if SETTINGS_ACTIVE then
 		flags.drawFlag(data, "assets/flags/whiteFlag.png", language.get("WHITE_FLAG"), language.get("WHITE_FLAG"))
 
 		--Bandeira Azul
@@ -68,8 +68,8 @@ function sessionFlags.windowMain()
 		flags.drawFlag(data, "assets/flags/greenFlag.png", language.get("GO_GO_GO"), language.get("GREEN_FLAG"))
 	end
 
-	window.resize(data.currentWindowSize, "CHN Session Flags")
-	pinCheckBox.main("CHN Session Flags", window.getWindow("CHN Session Flags"):pinned(), data.currentWindowSize)
+	window.resize(data.currentWindowSize, WINDOW_NAMES.sessionFlags)
+	pinCheckBox.main(WINDOW_NAMES.sessionFlags, window.getWindow(WINDOW_NAMES.sessionFlags):pinned(), data.currentWindowSize)
 end
 
 return sessionFlags

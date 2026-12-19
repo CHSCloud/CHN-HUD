@@ -14,7 +14,7 @@ local position = {}
 function position.drawPosition(data, logoPath, nationPath, driverDrawNumber, carPosition, driverName, pos, color)
 	local backgroundColor
 	if driverDrawNumber % 2 == 1 then
-		backgroundColor = WindowsColor
+		backgroundColor = WINDOWS_COLOR
 	else
 		backgroundColor = COLOR.GRAY_BG
 	end

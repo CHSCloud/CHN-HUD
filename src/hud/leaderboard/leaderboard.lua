@@ -31,7 +31,7 @@ function leaderboard.windowMain()
 	data.posX = 0
 	local numPlayers = 0
 
-	for i, driver in ipairs(Drivers) do
+	for i, driver in ipairs(DRIVERS) do
 		if SIM.isSessionStarted then
 			if data.storedPositions[driver.index] == nil then
 				data.storedPositions[driver.index] = {
@@ -120,8 +120,8 @@ function leaderboard.windowMain()
 		end
 	end
 
-	window.resize(data.currentWindowSize, "CHN Leaderboard")
-	pinCheckBox.main("CHN Leaderboard", window.getWindow("CHN Leaderboard"):pinned(), data.currentWindowSize)
+	window.resize(data.currentWindowSize, WINDOW_NAMES.leaderboard)
+	pinCheckBox.main(WINDOW_NAMES.leaderboard, window.getWindow(WINDOW_NAMES.leaderboard):pinned(), data.currentWindowSize)
 end
 
 return leaderboard

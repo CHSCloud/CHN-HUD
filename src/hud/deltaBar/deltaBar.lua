@@ -69,12 +69,12 @@ function deltaBar.windowMain()
 	local deltaMeter = data.smoothedDeltaMeter
 
 	--Background Barra Delta
-	rect.drawPillFilled(vec2(0, 0), limitBarDeltaBackground, WindowsColor, 20)
+	rect.drawPillFilled(vec2(0, 0), limitBarDeltaBackground, WINDOWS_COLOR, 20)
 	--Background Texto Delta
 	rect.drawRectRounded(
 		vec2(barEnd - limitBackgroundText.x / 2, limitBarDeltaBackground_limitBackgroundText + limitBarDeltaBackground.y),
 		vec2(barEnd + limitBackgroundText.x / 2, limitBarDeltaBackground_limitBackgroundText + limitBackgroundText.y + limitBarDeltaBackground.y),
-		WindowsColor,
+		WINDOWS_COLOR,
 		cornerBackgroundText,
 		20
 	)
@@ -156,8 +156,8 @@ function deltaBar.windowMain()
 	ui.dwriteTextAligned(deltaText, fontTextDelta, ui.Alignment.Center, ui.Alignment.Center, limitBackgroundText, false, textColor)
 	ui.popDWriteFont()
 
-	window.resize(vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale), "CHN Delta Bar")
-	pinCheckBox.main("CHN Delta Bar", window.getWindow("CHN Delta Bar"):pinned(), vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale))
+	window.resize(vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale), WINDOW_NAMES.deltaBar)
+	pinCheckBox.main(WINDOW_NAMES.deltaBar, window.getWindow(WINDOW_NAMES.deltaBar):pinned(), vec2(500, 70):scale(deltaBarSettings.store.deltaBarScale))
 end
 
 return deltaBar

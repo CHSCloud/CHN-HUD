@@ -1,8 +1,5 @@
-TIMER = 0
-SIM = ac.getSim()
-CAR = ac.getCar(SIM.focusedCar)
-MY_CAR = ac.getCar(0)
-USER_UI = ac.getUI()
+require("common.globals")
+
 local isAppsInit = false
 local sessionIndex = SIM.currentSessionIndex
 

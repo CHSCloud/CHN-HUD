@@ -14,7 +14,7 @@ function types.default(data)
 	data.fontSpeedYou = 30 * pitLaneSettings.store.pitLaneScale
 	data.fontSlowDown = 15 * pitLaneSettings.store.pitLaneScale
 
-	rect.drawRectRounded(vec2(0, 0), vec2(data.currentWindowWidth, 70 * pitLaneSettings.store.pitLaneScale), WindowsColor, 10 * pitLaneSettings.store.pitLaneScale, 20)
+	rect.drawRectRounded(vec2(0, 0), vec2(data.currentWindowWidth, 70 * pitLaneSettings.store.pitLaneScale), WINDOWS_COLOR, 10 * pitLaneSettings.store.pitLaneScale, 20)
 	rect.drawRectRounded(
 		vec2(5, 5):scale(pitLaneSettings.store.pitLaneScale),
 		vec2(75, 65):scale(pitLaneSettings.store.pitLaneScale),
@@ -47,7 +47,7 @@ function types.alert(data)
 	rect.drawPillFilled(
 		vec2(0, 0):scale(pitLaneSettings.store.pitLaneScale),
 		vec2(135, 70):scale(pitLaneSettings.store.pitLaneScale),
-		WindowsColor,
+		WINDOWS_COLOR,
 		20
 	)
 	ui.drawCircleFilled(

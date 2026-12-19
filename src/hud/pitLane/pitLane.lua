@@ -20,7 +20,7 @@ function pitLane.windowMain()
 
 	if SIM.focusedCar == 0 then
 		ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
-		if CAR.manualPitsSpeedLimiterEnabled or CAR.isInPitlane or SettingsActive then
+		if CAR.manualPitsSpeedLimiterEnabled or CAR.isInPitlane or SETTINGS_ACTIVE then
 			if CAR.speedKmh > CAR.speedLimiter + 1 then
 				data.currentWindowHeight = 100 * pitLaneSettings.store.pitLaneScale
 			end
@@ -33,14 +33,14 @@ function pitLane.windowMain()
 
 			components.title(data)
 
-			if not (CAR.manualPitsSpeedLimiterEnabled or CAR.isInPitlane) and SettingsActive then
+			if not (CAR.manualPitsSpeedLimiterEnabled or CAR.isInPitlane) and SETTINGS_ACTIVE then
 				data.kmhString = "--"
 				data.limitPitString = "--"
 				data.speedrgb = COLOR.WHITE
 				data.currentWindowHeight = 70 * pitLaneSettings.store.pitLaneScale
 			else
 				-- SPEED
-				if SelectedSpeed == 1 then
+				if SELECTED_ESPEED == 1 then
 					data.kmhString = string.format("%.0f", CAR.speedKmh)
 					data.limitPitString = string.format("%.0f", CAR.speedLimiter)
 				else
@@ -63,9 +63,9 @@ function pitLane.windowMain()
 
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight)
 
-	window.resize(data.currentWindowSize, "CHN Pit Lane")
+	window.resize(data.currentWindowSize, WINDOW_NAMES.pitLane)
 
-	pinCheckBox.main("CHN Pit Lane", window.getWindow("CHN Pit Lane"):pinned(), data.currentWindowSize)
+	pinCheckBox.main(WINDOW_NAMES.pitLane, window.getWindow(WINDOW_NAMES.pitLane):pinned(), data.currentWindowSize)
 end
 
 return pitLane

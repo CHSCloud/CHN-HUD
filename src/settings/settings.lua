@@ -32,31 +32,9 @@ local defaultValues = {
 }
 settings.store = ac.storage(defaultValues)
 
-SettingsActive = false
-WindowsColor = settings.store.windowsColor
-SelectedSpeed = settings.store.selectedSpeed
-SelectedTemperature = settings.store.selectedTemperature
-SelectedFuel = settings.store.selectedFuel
-
 local isLatestVersion = true
 local onlineVersion = nil
 local isTabUpdateActive = false
-
-COLOR = {
-	TRANSPARENT = rgbm(1, 1, 1, 0),
-	RED = rgbm.from0255(255, 0, 0, 1),
-	RED_DARK = rgbm.from0255(200, 0, 0, 1),
-	GREEN = rgbm.from0255(90, 212, 51, 1),
-	BLUE = rgbm.from0255(0, 89, 208, 1),
-	BLUE_SKY = rgbm.from0255(0, 191, 255, 1),
-	YELLOW = rgbm.from0255(255, 255, 0, 1),
-	YELLOW_DARK = rgbm.from0255(255, 203, 0, 1),
-	WHITE = rgbm.from0255(255, 255, 255, 1),
-	BLACK = rgbm.from0255(0, 0, 0, 1),
-	GRAY = rgbm.from0255(119, 118, 124, 0.3),
-	GRAY_BG = rgbm.from0255(55, 55, 63, 0.85),
-	WHITE_LINE = rgbm.from0255(255, 255, 255, 0.8),
-}
 
 local function verifyVersion()
 	if onlineVersion == nil then
@@ -100,17 +78,17 @@ local function general()
 
 	initPos = initPos + 34
 	settings.store.selectedSpeed = droplist.main("##Speed", language.get("SPEED"), vec2(20, initPos), 150, settings.store.selectedSpeed, { "Km/h", "Mph" })
-	SelectedSpeed = settings.store.selectedSpeed
+	SELECTED_ESPEED = settings.store.selectedSpeed
 
 	initPos = initPos + 55
 	settings.store.selectedTemperature =
 		droplist.main("##Temperature", language.get("TEMPERATURE"), vec2(20, initPos), 150, settings.store.selectedTemperature, { "Celsius", "Fahrenheit" })
-	SelectedTemperature = settings.store.selectedTemperature
+	SELECTED_TEMPERATURE = settings.store.selectedTemperature
 
 	initPos = initPos + 55
 	settings.store.selectedFuel =
 		droplist.main("##Fuel", language.get("FUEL"), vec2(20, initPos), 150, settings.store.selectedFuel, { language.get("LITERS"), language.get("GALLONS") })
-	SelectedFuel = settings.store.selectedFuel
+	SELECTED_FUEL = settings.store.selectedFuel
 
 	initPos = initPos + 38
 	ui.drawLine(vec2(10, initPos), vec2(WindowSettingsSize.x - 18, initPos), COLOR.WHITE_LINE, 2)
@@ -166,11 +144,11 @@ function settings.init()
 end
 
 function settings.windowOpenSettings()
-	SettingsActive = true
+	SETTINGS_ACTIVE = true
 end
 
 function settings.windowCloseSettings()
-	SettingsActive = false
+	SETTINGS_ACTIVE = false
 end
 
 function settings.windowMain()
@@ -287,7 +265,7 @@ function settings.windowMain()
 				local size = settingsINI:get("WINDOW_0", "SIZE", nil)
 				if size ~= nil then
 					local sizeSplit = string.split(size[1], ",")
-					window.resize(vec2(tonumber(sizeSplit[1]), tonumber(sizeSplit[2])), "CHN Settings")
+					window.resize(vec2(tonumber(sizeSplit[1]), tonumber(sizeSplit[2])), WINDOW_NAMES.settings)
 				end
 			end
 		end

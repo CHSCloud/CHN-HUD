@@ -27,7 +27,7 @@ function radar.windowMain()
 	local myCarAngle = math.atan2(myCarLook.z, myCarLook.x)
 	local rotator = quat():setAngleAxis(myCarAngle + math.pi / 2, 0, 1, 0)
 
-	for _, car in ipairs(Drivers) do
+	for _, car in ipairs(DRIVERS) do
 		---@Credits This calculated is based on the "Radar" app from CMRT Complete HUD.
 		local offset = car.lapPosition - myCarPosition
 		local distance = offset:length()
@@ -49,13 +49,13 @@ function radar.windowMain()
 	lines.drawLines(
 		data,
 		vec2(
-			utils.remapInterval(Drivers[CAR.racePosition].carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
-			utils.remapInterval(Drivers[CAR.racePosition].carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
+			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
+			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
 		)
 	)
 
-	window.resize(data.currentWindowSize, "CHN Radar")
-	pinCheckBox.main("CHN Radar", window.getWindow("CHN Radar"):pinned(), vec2(data.currentWindowSize.x, data.currentWindowSize.y))
+	window.resize(data.currentWindowSize, WINDOW_NAMES.radar)
+	pinCheckBox.main(WINDOW_NAMES.radar, window.getWindow(WINDOW_NAMES.radar):pinned(), vec2(data.currentWindowSize.x, data.currentWindowSize.y))
 end
 
 return radar

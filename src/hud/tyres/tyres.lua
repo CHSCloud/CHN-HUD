@@ -20,7 +20,7 @@ end
 
 function tyres.windowMain()
 	data.wheels = CAR.wheels
-	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, 20 * tyresSettings.store.tyresScale, 20)
+	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WINDOWS_COLOR, 20 * tyresSettings.store.tyresScale, 20)
 	data.currentWindowSize = vec2(300, 250):scale(tyresSettings.store.tyresScale)
 	data.wheelsPos = vec2(0, 35):scale(tyresSettings.store.tyresScale)
 
@@ -41,7 +41,7 @@ function tyres.windowMain()
 		data.currentWindowSize.y = 285 * tyresSettings.store.tyresScale
 		data.wheelsPos = vec2(0, 70):scale(tyresSettings.store.tyresScale)
 		local tempString
-		if SelectedTemperature == 1 then
+		if SELECTED_TEMPERATURE == 1 then
 			tempString = string.format("%s: %dºC ~ %dºC", language.get("IDEAL"), tostring(data.optThermal.min), tostring(data.optThermal.max))
 		else
 			tempString = string.format(
@@ -71,9 +71,9 @@ function tyres.windowMain()
 
 	wheels.drawWheelInfo(data, vec2(175 * tyresSettings.store.tyresScale, data.wheelsPos.y + 130 * tyresSettings.store.tyresScale), 3)
 
-	window.resize(data.currentWindowSize, "CHN Tyres")
+	window.resize(data.currentWindowSize, WINDOW_NAMES.tyres)
 
-	pinCheckBox.main("CHN Tyres", window.getWindow("CHN Tyres"):pinned(), data.currentWindowSize)
+	pinCheckBox.main(WINDOW_NAMES.tyres, window.getWindow(WINDOW_NAMES.tyres):pinned(), data.currentWindowSize)
 end
 
 return tyres

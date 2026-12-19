@@ -15,7 +15,7 @@ function flags.drawFlag(data, path, title, description, titleY, descY, cursorX)
 	cursorX = cursorX or 10
 
 	ui.pushDWriteFont("fonts/Montserrat-Bold.ttf")
-	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, data.rounding, 20)
+	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WINDOWS_COLOR, data.rounding, 20)
 	ui.setCursor(data.posFlag)
 	ui.image(path, data.flagLenght)
 	ui.setCursor(vec2(cursorX, titleY):scale(sessionFlagsSettings.store.sessionFlagsScale))

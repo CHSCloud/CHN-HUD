@@ -6,16 +6,16 @@ local maxLenght = 20
 local scale = 1
 
 local lenghts = {
-	["CHN Pedals"] = 0,
-	["CHN Pit Lane"] = 0,
-	["CHN Session Laps"] = 0,
-	["CHN Starting Lights"] = 0,
-	["CHN Session Flags"] = 0,
-	["CHN Delta Bar"] = 0,
-	["CHN Map"] = 0,
-	["CHN Leaderboard"] = 0,
-	["CHN Tyres"] = 0,
-	["CHN Radar"] = 0,
+	[WINDOW_NAMES.pedals] = 0,
+	[WINDOW_NAMES.pitLane] = 0,
+	[WINDOW_NAMES.sessionLaps] = 0,
+	[WINDOW_NAMES.startingLights] = 0,
+	[WINDOW_NAMES.sessionFlags] = 0,
+	[WINDOW_NAMES.deltaBar] = 0,
+	[WINDOW_NAMES.map] = 0,
+	[WINDOW_NAMES.leaderboard] = 0,
+	[WINDOW_NAMES.tyres] = 0,
+	[WINDOW_NAMES.radar] = 0,
 }
 
 --- @param pos vec2

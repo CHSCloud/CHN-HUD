@@ -7,7 +7,7 @@ function speed.drawSpeed(data)
 	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
 	data.fontSpeed = 20 * generalPedalsSettings.store.pedalsScale
 	local speed
-	if SelectedSpeed == 1 then
+	if SELECTED_ESPEED == 1 then
 		speed = string.format("%.0f", CAR.speedKmh)
 	else
 		speed = string.format("%.0f", CAR.speedKmh * 0.621371)

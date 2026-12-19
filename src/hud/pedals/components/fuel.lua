@@ -8,7 +8,7 @@ local fuel = {}
 local function setFuel(data)
 	local fuel = ""
 	if generalPedalsSettings.store.fuelOption == 1 then
-		if SelectedFuel == 1 then
+		if SELECTED_FUEL == 1 then
 			fuel = string.format("%.1fL", math.max(0, MY_CAR.fuel))
 		else
 			fuel = string.format("%.1fgal", math.max(0, MY_CAR.fuel * 0.264172))
@@ -23,7 +23,7 @@ local function setFuel(data)
 			return string.format("--L")
 		end
 
-		if SelectedFuel == 1 then
+		if SELECTED_FUEL == 1 then
 			fuel = string.format("%.1fL", fuelPerLap)
 		else
 			fuel = string.format("%.1fL", fuelPerLap * 0.264172)
@@ -38,7 +38,7 @@ local function setFuel(data)
 			return string.format("--")
 		end
 
-		if SelectedFuel == 1 then
+		if SELECTED_FUEL == 1 then
 			fuel = string.format("%.1f", MY_CAR.fuel / fuelPerLap)
 		else
 			fuel = string.format("%.1f", (MY_CAR.fuel / fuelPerLap) * 0.264172)
@@ -59,7 +59,7 @@ function fuel.drawFuel(data)
 	local fuelString = setFuel(data)
 	local lenght = ui.measureDWriteText(fuelString, data.fontContentBottom).x
 	pedalsData.setPositionContentBorder(
-	data,
+		data,
 		generalPedalsSettings.store.fuelPos,
 		vec2(lenght + 25 * generalPedalsSettings.store.pedalsScale, 20 * generalPedalsSettings.store.pedalsScale)
 	)

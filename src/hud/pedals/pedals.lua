@@ -63,7 +63,7 @@ function pedals.windowMain()
 	data.currentWindowHeight = data.contentMidle + data.contentTop + data.contentBottom
 	data.contentMidle = 0
 
-	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, 10 * generalPedalsSettings.store.pedalsScale, 20)
+	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WINDOWS_COLOR, 10 * generalPedalsSettings.store.pedalsScale, 20)
 
 	if telemetrySettings.store.telemetryActive and telemetrySettings.store.telemetryPos == 1 then
 		telemetry.drawTelemetry(data)
@@ -159,8 +159,8 @@ function pedals.windowMain()
 	end
 
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight)
-	window.resize(data.currentWindowSize, "CHN Pedals")
-	pinCheckBox.main("CHN Pedals", window.getWindow("CHN Pedals"):pinned(), data.currentWindowSize)
+	window.resize(data.currentWindowSize, WINDOW_NAMES.pedals)
+	pinCheckBox.main(WINDOW_NAMES.pedals, window.getWindow(WINDOW_NAMES.pedals):pinned(), data.currentWindowSize)
 end
 
 return pedals

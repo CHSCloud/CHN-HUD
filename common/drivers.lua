@@ -1,13 +1,11 @@
 local drivers = {}
 
-Drivers = {}
-
 -- Atualiza a lista de jogadores
 function drivers.update()
-	table.clear(Drivers)
+	table.clear(DRIVERS)
     
 	for _, car in ac.iterateCars() do
-		table.insert(Drivers, {
+		table.insert(DRIVERS, {
 			index = car.index,
 			name = string.sub(car:driverName(), 1, 15),
 			position = car.racePosition,
@@ -27,7 +25,7 @@ function drivers.update()
 		})
 	end
 
-	table.sort(Drivers, function(a, b)
+	table.sort(DRIVERS, function(a, b)
 		return a.position < b.position
 	end)
 end

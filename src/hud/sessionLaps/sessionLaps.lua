@@ -36,7 +36,7 @@ function sessionLaps.windowMain()
 		sessionLapsData.setSectorsDivisions(data, sessionLapsSettings.store.numberDivisions - 1)
 		data.currentNumberDivisions = sessionLapsSettings.store.numberDivisions
 	end
-	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WindowsColor, 6 * sessionLapsSettings.store.sessionLapsScale, 20)
+	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WINDOWS_COLOR, 6 * sessionLapsSettings.store.sessionLapsScale, 20)
 	-- Volta atual
 	if sessionLapsSettings.store.currentLapActive then
 		laps.drawCurrent(data)
@@ -59,8 +59,8 @@ function sessionLaps.windowMain()
 
 	data.currentWindowSize = vec2(data.currentWindowWidth, data.currentWindowHeight * sessionLapsSettings.store.sessionLapsScale)
 
-	window.resize(data.currentWindowSize, "CHN Session Laps")
-	pinCheckBox.main("CHN Session Laps", window.getWindow("CHN Session Laps"):pinned(), data.currentWindowSize)
+	window.resize(data.currentWindowSize, WINDOW_NAMES.sessionLaps)
+	pinCheckBox.main(WINDOW_NAMES.sessionLaps, window.getWindow(WINDOW_NAMES.sessionLaps):pinned(), data.currentWindowSize)
 end
 
 return sessionLaps

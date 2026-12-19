@@ -90,7 +90,7 @@ function map.windowMain()
 		rect.drawRectRounded(
 			vec2(0, 0),
 			data.currentWindowSize,
-			rgbm(WindowsColor.r, WindowsColor.g, WindowsColor.b, data.transparancy),
+			rgbm(WINDOWS_COLOR.r, WINDOWS_COLOR.g, WINDOWS_COLOR.b, data.transparancy),
 			20 * trackMapSettings.store.mapScale,
 			20
 		)
@@ -102,7 +102,7 @@ function map.windowMain()
 			rect.drawRectRounded(
 				vec2(0, 0),
 				data.currentWindowSize,
-				rgbm(WindowsColor.r, WindowsColor.g, WindowsColor.b, data.transparancy),
+				rgbm(WINDOWS_COLOR.r, WINDOWS_COLOR.g, WINDOWS_COLOR.b, data.transparancy),
 				20 * trackMapSettings.store.mapScale,
 				20
 			)
@@ -159,8 +159,8 @@ function map.windowMain()
 		end
 		players.drawPlayers(data)
 	end
-	window.resize(data.currentWindowSize, "CHN Map")
-	pinCheckBox.main("CHN Map", window.getWindow("CHN Map"):pinned(), data.currentWindowSize)
+	window.resize(data.currentWindowSize, WINDOW_NAMES.map)
+	pinCheckBox.main(WINDOW_NAMES.map, window.getWindow(WINDOW_NAMES.map):pinned(), data.currentWindowSize)
 end
 
 return map
