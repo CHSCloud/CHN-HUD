@@ -27,17 +27,6 @@ local function getTempOptimumRange(lutData)
 end
 
 ---@param lutFiles table
----@return boolean
-local function verifyValues(lutFiles)
-	for _, value in ipairs(lutFiles) do
-		if value == "" then
-			return false
-		end
-	end
-	return true
-end
-
----@param lutFiles table
 ---@param sections ac.INIConfig
 local function trySetThermalSections(lutFiles, sections)
 	if sections["THERMAL_FRONT"] and sections["THERMAL_FRONT"]["PERFORMANCE_CURVE"] then

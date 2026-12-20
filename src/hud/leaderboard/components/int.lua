@@ -1,5 +1,6 @@
 local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
 local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
+local language = require("language.language")
 
 local int = {}
 
@@ -18,7 +19,7 @@ function int.drawInt(data, driver, pos, color)
 		if driver.position ~= 1 then
 			local int = ac.getGapBetweenCars(driver.index, DRIVERS[driver.position - 1].index)
 			if (intervalLaps > 0 and int > 100) or intervalLaps > 1 then
-				intText = string.format("%d Lap", intervalLaps)
+				intText = string.format("%d %s", intervalLaps, language.get("LAP"))
 			else
 				if int < 98 then
 					intText = string.format("+%.1f", math.max(int, 0))

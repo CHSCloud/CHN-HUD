@@ -1,5 +1,6 @@
 local generalLeaderboardSettings = require("src.settings.tabs.leaderboard.general.generalLeaderboardSettings")
 local contentLeaderboardSettings = require("src.settings.tabs.leaderboard.content.contentLeaderboardSettings")
+local language = require("language.language")
 
 local gap = {}
 
@@ -18,7 +19,7 @@ function gap.drawGap(data, driver, pos, color)
 
 		if driver.position ~= 1 then
 			if (intervalLaps > 0 and gap > 100) or intervalLaps > 1 then
-				gapText = string.format("%d Lap", intervalLaps)
+				gapText = string.format("%d %s", intervalLaps, language.get("LAP"))
 			else
 				if gap < 98 then
 					gapText = string.format("+%.1f", math.max(gap, 0))

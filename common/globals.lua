@@ -1,4 +1,4 @@
-
+-- Nomes das janelas do HUD
 WINDOW_NAMES = {
 	settings = "CHN Settings",
 	pedals = "CHN Pedals",
@@ -13,15 +13,19 @@ WINDOW_NAMES = {
 	radar = "CHN Radar",
 }
 
--- Variáveis globais do Assetto
+-- Tempo de execução do aplicativo, atualizado a cada frame
 TIMER = 0
 
+-- Atual estado do simulador
 SIM = ac.getSim()
 
+-- Carro atualmente focado no simulador
 CAR = ac.getCar(SIM.focusedCar)
 
+-- Carro do jogador (índice 0)
 MY_CAR = ac.getCar(0)
 
+-- Interface do usuário do simulador
 USER_UI = ac.getUI()
 
 -- Tabela de carros atualizada a cada frame

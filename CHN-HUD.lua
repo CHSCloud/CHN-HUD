@@ -1,14 +1,14 @@
-require("common.globals")
+require("common.globals") -- Definindo variáveis globais
 
 local isAppsInit = false
 local sessionIndex = SIM.currentSessionIndex
 
--- Utils
+-- Importações de módulos globais
 local window = require("common.window")
 local language = require("language.language")
 local drivers = require("common.drivers")
 
--- Settings
+-- Configurações
 local settings = require("src.settings.settings")
 local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralPedalsSettings")
 

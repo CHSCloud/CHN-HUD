@@ -96,25 +96,33 @@ function fuel.windowMain()
 		2 * fuelSettings.store.fuelScale
 	)
 
-	infoFuel(vec2(10 * fuelSettings.store.fuelScale, 30 * fuelSettings.store.fuelScale), "Fuel", string.format("%.1fL", math.max(0, MY_CAR.fuel)))
+	infoFuel(vec2(10 * fuelSettings.store.fuelScale, 30 * fuelSettings.store.fuelScale), language.get("FUEL"), string.format("%.1fL", math.max(0, MY_CAR.fuel)))
 
 	if MY_CAR.fuelPerLap > 0 then
-		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale), "Fuel/Lap", string.format("%.1fL", MY_CAR.fuelPerLap))
+		infoFuel(
+			vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale),
+			language.get("FUEL_PER_LAP"),
+			string.format("%.1fL", MY_CAR.fuelPerLap)
+		)
 		infoFuel(
 			vec2(10 * fuelSettings.store.fuelScale, 80 * fuelSettings.store.fuelScale),
-			"Laps Left",
+			language.get("LAPS_LEFT"),
 			string.format("%.1f", MY_CAR.fuel / MY_CAR.fuelPerLap)
 		)
 	elseif data.previousFuelPerLap > 0 then
-		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale), "Fuel/Lap", string.format("%.1fL", data.previousFuelPerLap))
+		infoFuel(
+			vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale),
+			language.get("FUEL_PER_LAP"),
+			string.format("%.1fL", data.previousFuelPerLap)
+		)
 		infoFuel(
 			vec2(10 * fuelSettings.store.fuelScale, 80 * fuelSettings.store.fuelScale),
-			"Laps Left",
+			language.get("LAPS_LEFT"),
 			string.format("%.1f", MY_CAR.fuel / data.previousFuelPerLap)
 		)
 	else
-		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale), "Fuel/Lap", "--L")
-		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 80 * fuelSettings.store.fuelScale), "Laps Left", "--")
+		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale), language.get("FUEL_PER_LAP"), "--L")
+		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 80 * fuelSettings.store.fuelScale), language.get("LAPS_LEFT"), "--")
 	end
 end
 
