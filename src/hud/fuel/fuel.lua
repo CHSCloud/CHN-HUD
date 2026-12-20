@@ -4,6 +4,7 @@ local language = require("language.language")
 local fuelSettings = require("src.settings.tabs.fuel.fuelSettings")
 local fuelData = require("src.data.fuel.fuelData")
 local rect = require("src.ui.background.rect")
+local utils = require("common.utils")
 
 local fuel = {}
 
@@ -64,10 +65,12 @@ local function infoFuel(pos, input, output)
 end
 
 function fuel.windowMain()
-	data.windowWidth = 130 * fuelSettings.store.fuelScale
-	data.windowHeight = 105 * fuelSettings.store.fuelScale
+
 	data.fontTitle = 14 * fuelSettings.store.fuelScale
 	data.fontContent = 12 * fuelSettings.store.fuelScale
+
+	data.windowWidth = utils.findLenghtLongestString({language.get("FUEL"), language.get("FUEL_PER_LAP"), language.get("LAPS_LEFT")}, data.fontContent).x + 70 * fuelSettings.store.fuelScale
+	data.windowHeight = 105 * fuelSettings.store.fuelScale
 
 	rect.drawRectRounded(vec2(0, 0), vec2(data.windowWidth, data.windowHeight), WINDOWS_COLOR, 8 * fuelSettings.store.fuelScale, 20)
 
@@ -124,6 +127,9 @@ function fuel.windowMain()
 		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 55 * fuelSettings.store.fuelScale), language.get("FUEL_PER_LAP"), "--L")
 		infoFuel(vec2(10 * fuelSettings.store.fuelScale, 80 * fuelSettings.store.fuelScale), language.get("LAPS_LEFT"), "--")
 	end
+
+	window.resize(vec2(data.windowWidth, data.windowHeight), WINDOW_NAMES.fuel)
+	pinCheckBox.main(WINDOW_NAMES.fuel, window.getWindow(WINDOW_NAMES.fuel):pinned(), vec2(data.windowWidth, data.windowHeight))
 end
 
 return fuel

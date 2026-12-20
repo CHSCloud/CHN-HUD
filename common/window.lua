@@ -11,6 +11,7 @@ local windowNames = {
 	WINDOW_NAMES.map,
 	WINDOW_NAMES.leaderboard,
 	WINDOW_NAMES.tyres,
+	WINDOW_NAMES.fuel,
 	WINDOW_NAMES.radar,
 }
 
@@ -31,6 +32,7 @@ local pinStorage = ac.storage({
 	[WINDOW_NAMES.map] = false,
 	[WINDOW_NAMES.leaderboard] = false,
 	[WINDOW_NAMES.tyres] = false,
+	[WINDOW_NAMES.fuel] = false,
 	[WINDOW_NAMES.radar] = false,
 })
 

@@ -10,6 +10,7 @@ WINDOW_NAMES = {
 	map = "CHN Map",
 	leaderboard = "CHN Leaderboard",
 	tyres = "CHN Tyres",
+	fuel = "CHN Fuel",
 	radar = "CHN Radar",
 }
 

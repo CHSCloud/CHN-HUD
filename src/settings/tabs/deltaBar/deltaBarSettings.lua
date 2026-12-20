@@ -5,7 +5,7 @@ local slider = require("src.ui.selectors.slider")
 local deltaBarSettings = {}
 
 local defaultValues = {
-	deltaBarScale = 1,
+	deltaBarScale = 0.7,
 }
 
 deltaBarSettings.store = ac.storage(defaultValues)
