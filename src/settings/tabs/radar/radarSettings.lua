@@ -1,13 +1,14 @@
 local language = require("language.language")
-local utils = require("common.utils")
 local button = require("src.ui.buttons.button")
-local droplist = require("src.ui.selectors.droplist")
 local slider = require("src.ui.selectors.slider")
+local toggleButton = require("src.ui.buttons.toggleButton")
 local radarSettings = {}
 
 local defaultValues = {
 	radarScale = 1,
 	radarRange = 30,
+	linesActive = true,
+	backgroundActive = false,
 }
 
 radarSettings.store = ac.storage(defaultValues)
@@ -33,6 +34,19 @@ function radarSettings.radarSettings()
 		20,
 		60
 	))
+
+	initPos = initPos + 30
+	if toggleButton.main("linesActive", vec2(20, initPos), radarSettings.store.linesActive, language.get("LINES"))
+	then
+		radarSettings.store.linesActive = not radarSettings.store.linesActive
+	end
+
+	initPos = initPos + 30
+	if toggleButton.main("backgroundActive", vec2(20, initPos), radarSettings.store.backgroundActive, language.get("BACKGROUND"))
+	then
+		radarSettings.store.backgroundActive = not radarSettings.store.backgroundActive
+	end
+
 
     initPos = initPos + 40
     if button.main(vec2(20, initPos), language.get("RESET_DEFAULT")) then

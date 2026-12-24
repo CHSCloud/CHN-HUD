@@ -147,5 +147,7 @@
     "FUEL_PER_LAP": "Combustible/Vuelta",
     "LAPS_LEFT": "Vueltas restantes",
     "POSITION_SHORT": "Pos",
-    "LAP": "Vuelta"
+    "LAP": "Vuelta",
+    "LINES": "Pauta",
+    "BACKGROUND": "Fondo"
 }

@@ -2,6 +2,7 @@ local radarData = require("src.data.radar.radarData")
 local pinCheckBox = require("src.ui.buttons.pinCheckBox")
 local window = require("common.window")
 local utils = require("common.utils")
+local rect = require("src.ui.background.rect")
 
 local radarSettings = require("src.settings.tabs.radar.radarSettings")
 
@@ -29,6 +30,21 @@ function radar.windowMain()
 
 	local radarColor = radarColor.getRadarColor(data, myCarPosition)
 
+	if radarSettings.store.backgroundActive then
+		rect.drawRectRounded(
+			vec2(0,0),
+			data.currentWindowSize,
+			rgbm(
+				WINDOWS_COLOR.r,
+				WINDOWS_COLOR.g,
+				WINDOWS_COLOR.b,
+				math.min(radarColor.mult, WINDOWS_COLOR.mult) 
+			),
+			ui.CornerFlags.All,
+			20
+		)
+	end
+
 	for _, car in ipairs(DRIVERS) do
 		---@Credits This calculated is based on the "Radar" app from CMRT Complete HUD.
 		local offset = car.lapPosition - myCarPosition
@@ -46,14 +62,16 @@ function radar.windowMain()
 		cars.drawCar(data, screenPos, car, carSize, distance, radarColor)
 	end
 
-	lines.drawLines(
-		data,
-		vec2(
-			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
-			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
-		),
-		radarColor
-	)
+	if radarSettings.store.linesActive then
+		lines.drawLines(
+			data,
+			vec2(
+				utils.remapInterval(DRIVERS[CAR.racePosition].carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
+				utils.remapInterval(DRIVERS[CAR.racePosition].carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
+			),
+			radarColor
+		)
+	end
 
 	window.resize(data.currentWindowSize, WINDOW_NAMES.radar)
 	pinCheckBox.main(WINDOW_NAMES.radar, window.getWindow(WINDOW_NAMES.radar):pinned(), vec2(data.currentWindowSize.x, data.currentWindowSize.y))

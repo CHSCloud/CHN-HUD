@@ -10,14 +10,15 @@ end
 
 ---@param data radarData
 ---@param posY number
+---@param carSize vec2
 ---@param thickness number
 ---@param color rgbm
-local function drawHorizontalLine(data, posY, thickness, color)
+local function drawHorizontalLine(data, posY, carSize, thickness, color)
 	local centerX = data.currentWindowSize.x / 2
 
 	ui.drawRectFilledMultiColor(
-        vec2(0, posY - thickness / 2), 
-        vec2(centerX, posY + thickness / 2), 
+        vec2(0, posY - thickness), 
+        vec2(centerX - carSize.x / 2, posY + thickness), 
         COLOR.TRANSPARENT, 
         color, 
         color, 
@@ -25,8 +26,8 @@ local function drawHorizontalLine(data, posY, thickness, color)
     )
 
 	ui.drawRectFilledMultiColor(
-		vec2(centerX, posY - thickness / 2),
-		vec2(data.currentWindowSize.x, posY + thickness / 2),
+		vec2(centerX + carSize.x / 2, posY - thickness),
+		vec2(data.currentWindowSize.x, posY + thickness),
 		color,
 		COLOR.TRANSPARENT,
 		COLOR.TRANSPARENT,
@@ -62,8 +63,7 @@ function lines.drawLines(data, carSize, color)
 	local centerY = data.currentWindowSize.y / 2
 
     drawVerticalLines(data, carSize, thickness, color)
-    drawHorizontalLine(data, centerY - carSize.y / 2, thickness, color)
-	drawHorizontalLine(data, centerY + carSize.y / 2, thickness, color)
+    drawHorizontalLine(data, centerY, carSize, thickness, color)
 end
 
 return lines

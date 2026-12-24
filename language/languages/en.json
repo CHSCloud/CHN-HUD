@@ -147,5 +147,8 @@
     "FUEL_PER_LAP": "Fuel/Lap",
     "LAPS_LEFT": "Laps Left",
     "POSITION_SHORT": "Pos",
-    "LAP": "Lap"
+    "LAP": "Lap",
+    "LINES": "Lines",
+    "BACKGROUND": "Background"
+
 }

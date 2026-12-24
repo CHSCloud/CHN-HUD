@@ -147,5 +147,7 @@
     "FUEL_PER_LAP": "Combustível/Volta",
     "LAPS_LEFT": "Voltas restantes",
     "POSITION_SHORT": "Pos",
-    "LAP": "Volta"
+    "LAP": "Volta",
+    "LINES": "Linhas",
+    "BACKGROUND": "Fundo"
 }
