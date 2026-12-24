@@ -45,7 +45,7 @@ function slider.main(text, outputText, pos, lenght, value, init, final, posText,
 	local posValue = utils.remapIntervalWithLimits(value, init, final, 0, lenght)
 	rect.drawPillFilled(pos, pos + vec2(lenght, 15), USER_UI.accentColor, 20)
 	rect.drawRectRounded(pos + vec2(posValue - width, -5), pos + vec2(posValue + width, 20), COLOR.WHITE, 20, 20)
-	if window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + lenght, pos.y, pos.y + 15) then
+	if window.isMouseInWindow(pos.x, pos.x + lenght, pos.y, pos.y + 15) then
 		ui.setMouseCursor(ui.MouseCursor.Hand)
 	end
 	ui.setCursor(pos + vec2(lenght + 12, 0))

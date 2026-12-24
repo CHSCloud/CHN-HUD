@@ -81,7 +81,7 @@ function map.windowMain()
 	end)
 
 	-- Animação do Background
-	if window.isMouseInWindow(ui.mouseLocalPos(), 0, ui.windowSize().x, 0, ui.windowSize().y) then
+	if window.isMouseInWindow(0, ui.windowSize().x, 0, ui.windowSize().y) then
 		if data.transparancy < 0.85 then
 			if 20 * TIMER % 6 >= 1 then
 				data.transparancy = data.transparancy + 0.1

@@ -13,7 +13,7 @@ local sectionPanel = {}
 --- @param size vec2
 --- @return boolean
 local function deleteSectionButton(pos, size)
-	if window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + size.x, pos.y, pos.y + size.y) then
+	if window.isMouseInWindow(pos.x, pos.x + size.x, pos.y, pos.y + size.y) then
 		ui.drawRectFilled(pos, pos + size, USER_UI.accentColor, 2)
 		if ui.mouseClicked(ui.MouseButton.Left) then
 			return true

@@ -39,14 +39,14 @@ function droplistWithRemove.main(id, text, pos, size, selected, items, posText, 
 	end
 
 	-- Se o mouse estiver na droplistWithRemove
-	if window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + size, pos.y, pos.y + height) then
+	if window.isMouseInWindow(pos.x, pos.x + size, pos.y, pos.y + height) then
 		color = USER_UI.accentColor
 		if ui.mouseClicked(ui.MouseButton.Left) then
 			active[id] = false
 		end
 	end
 	-- Se o mouse estiver fora da droplistWithRemove
-	if not window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + size, pos.y, pos.y + (itemsLenght + 1) * height) then
+	if not window.isMouseInWindow(pos.x, pos.x + size, pos.y, pos.y + (itemsLenght + 1) * height) then
 		active[id] = false
 	end
 	ui.setCursor(pos)
@@ -67,7 +67,7 @@ function droplistWithRemove.main(id, text, pos, size, selected, items, posText, 
 				ui.drawRectFilled(vec2(0, height), vec2(0, height) + vec2(size, height * itemsLenght), COLOR.GRAY_BG, rounding, ui.CornerFlags.Bottom)
 				local i = 1
 				for key, value in pairs(items) do
-					if window.isMouseInWindow(ui.mouseLocalPos(), 0, size, i * height, (i + 1) * height) then
+					if window.isMouseInWindow(0, size, i * height, (i + 1) * height) then
 						if table.contains(listNotExclude, value) then
 							ui.drawRectFilled(
 								vec2(padding, padding) + vec2(0, i * height),
@@ -80,7 +80,7 @@ function droplistWithRemove.main(id, text, pos, size, selected, items, posText, 
 								return key
 							end
 						else
-							if window.isMouseInWindow(ui.mouseLocalPos(), 0, size - 25, i * height, (i + 1) * height) then
+							if window.isMouseInWindow(0, size - 25, i * height, (i + 1) * height) then
 								ui.drawRectFilled(
 									vec2(padding, padding) + vec2(0, i * height),
 									vec2(0, 0) + vec2(0, i * height) + vec2(size - 25 - padding, height - padding),
@@ -127,7 +127,7 @@ function droplistWithRemove.main(id, text, pos, size, selected, items, posText, 
 			return item, isRemoved
 		end
 	else
-		if window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + size, pos.y, pos.y + height) then
+		if window.isMouseInWindow(pos.x, pos.x + size, pos.y, pos.y + height) then
 			ui.setMouseCursor(ui.MouseCursor.Hand)
 		end
 		ui.drawRectFilled(pos, pos + vec2(size, height), color, rounding)

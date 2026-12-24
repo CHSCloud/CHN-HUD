@@ -79,13 +79,13 @@ function window.resize(size, nameWindow)
 end
 
 ---@Credits This function was inspired by the "settings.is_inside" function from CMRT Complete HUD.
---- @param mousePos vec2
 --- @param x1 number
 --- @param x2 number
 --- @param y1 number
 --- @param y2 number
 --- @return boolean
-function window.isMouseInWindow(mousePos, x1, x2, y1, y2)
+function window.isMouseInWindow(x1, x2, y1, y2)
+	local mousePos = ui.mouseLocalPos()
 	if mousePos.x < x1 then
 		return false
 	end

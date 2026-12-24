@@ -15,7 +15,7 @@ function button.main(pos, text, focused)
 		focused = ui.windowFocused(ui.FocusedFlags.RootWindow)
 	end
 
-	if window.isMouseInWindow(ui.mouseLocalPos(), pos.x, pos.x + lenght, pos.y, pos.y + 25) then
+	if window.isMouseInWindow(pos.x, pos.x + lenght, pos.y, pos.y + 25) then
 		color = USER_UI.accentColor
 		textColor = COLOR.WHITE
 		ui.setMouseCursor(ui.MouseCursor.Hand)

@@ -27,7 +27,7 @@ function radar.windowMain()
 	local myCarAngle = math.atan2(myCarLook.z, myCarLook.x)
 	local rotator = quat():setAngleAxis(myCarAngle + math.pi / 2, 0, 1, 0)
 
-	local radarColor = radarColor.getRadarColor(myCarPosition)
+	local radarColor = radarColor.getRadarColor(data, myCarPosition)
 
 	for _, car in ipairs(DRIVERS) do
 		---@Credits This calculated is based on the "Radar" app from CMRT Complete HUD.

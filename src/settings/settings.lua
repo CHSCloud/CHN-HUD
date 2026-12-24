@@ -183,7 +183,6 @@ function settings.windowMain()
 
 		if
 			window.isMouseInWindow(
-				ui.mouseLocalPos(),
 				linkPosX + 10,
 				linkPosX + ui.measureDWriteText("CHN HUD " .. onlineVersion, 20).x + 10,
 				WindowSettingsSize.y - 30 + ui.getScrollY(),
@@ -203,7 +202,6 @@ function settings.windowMain()
 
 		if
 			window.isMouseInWindow(
-				ui.mouseLocalPos(),
 				WindowSettingsSize.x - 38,
 				WindowSettingsSize.x - 12,
 				WindowSettingsSize.y - 28 + ui.getScrollY(),
@@ -257,7 +255,7 @@ function settings.windowMain()
 		posResize = ui.windowSize() - vec2(45, 45) + vec2(0, ui.getScrollY())
 	end
 
-	if window.isMouseInWindow(ui.mouseLocalPos(), posResize.x - 5, posResize.x + 25, posResize.y - 5, posResize.y + 25) then
+	if window.isMouseInWindow(posResize.x - 5, posResize.x + 25, posResize.y - 5, posResize.y + 25) then
 		ui.setMouseCursor(ui.MouseCursor.Hand)
 		if ui.mouseClicked(ui.MouseButton.Left) then
 			local settingsINI = ac.INIConfig.load(ac.getFolder(ac.FolderID.ACApps) .. "\\lua\\CHN-HUD\\manifest.ini")
