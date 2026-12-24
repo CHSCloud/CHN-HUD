@@ -27,9 +27,10 @@ end
 ---@param lutData ac.DataLUT11
 ---@param wheel ac.StateWheel
 ---@param pos vec2
+---@param posBrake vec2
 ---@param initTemp number
 ---@param finalTemp number
-local function drawWheel(lutData, wheel, pos, initTemp, finalTemp)
+local function drawWheel(lutData, wheel, pos, posBrake, initTemp, finalTemp)
 	local color
 	color = getColorByTemperature(lutData, wheel.tyreInsideTemperature, initTemp, finalTemp, COLOR.BLUE, COLOR.GREEN, COLOR.RED)
 	rect.drawRectRounded(pos, pos + vec2(14, 70):scale(tyresSettings.store.tyresScale), color, 50 * tyresSettings.store.tyresScale, 20, ui.CornerFlags.Left)
@@ -46,6 +47,28 @@ local function drawWheel(lutData, wheel, pos, initTemp, finalTemp)
 		20,
 		ui.CornerFlags.Right
 	)
+
+	if wheel.brakeTemperature ~= 0 and tyresSettings.store.brakeTempActive then
+		local transition
+		local brakeColor
+		ac.log(tostring(wheel.brakeTemperature))
+		if wheel.brakeTemperature >= 600 then
+			transition = utils.remapInterval(wheel.brakeTemperature, 600, 900, 0, 1)
+			brakeColor = utils.colorLerp(COLOR.GREEN, COLOR.RED, transition)
+		else
+			transition = utils.remapInterval(wheel.brakeTemperature, 200, 600, 0, 1)
+			brakeColor = utils.colorLerp(COLOR.BLUE_SKY, COLOR.GREEN, transition)
+		end
+
+		rect.drawRectRounded(
+			posBrake + vec2(0, 10):scale(tyresSettings.store.tyresScale),
+			posBrake + vec2(8, 60):scale(tyresSettings.store.tyresScale),
+			brakeColor,
+			50 * tyresSettings.store.tyresScale,
+			20,
+			ui.CornerFlags.All
+		)
+	end
 
 	if wheel.ndSlip > 1 then
 		local init = 21 - utils.remapIntervalWithLimits(wheel.ndSlip, 1, 5, 0, 21)
@@ -79,6 +102,7 @@ end
 ---@param index number
 function wheels.drawWheelInfo(data, pos, index)
 	local posWheel = pos + vec2(50):scale(tyresSettings.store.tyresScale)
+	local posBrake = pos + vec2(100):scale(tyresSettings.store.tyresScale)
 	local textAligment = ui.Alignment.End
 	local posPsi = pos - vec2(30):scale(tyresSettings.store.tyresScale)
 	local posPsiDelta = pos + vec2(-30, 23):scale(tyresSettings.store.tyresScale)
@@ -87,6 +111,7 @@ function wheels.drawWheelInfo(data, pos, index)
 
 	if index == 1 or index == 3 then
 		posWheel = pos
+		posBrake = pos - vec2(12):scale(tyresSettings.store.tyresScale)
 		posPsi = pos + vec2(56):scale(tyresSettings.store.tyresScale)
 		posPsiDelta = pos + vec2(56, 23):scale(tyresSettings.store.tyresScale)
 		textAligment = ui.Alignment.Start
@@ -101,7 +126,7 @@ function wheels.drawWheelInfo(data, pos, index)
 	if wheel.isBlown then
 		drawWheelBroken(posWheel)
 	else
-		drawWheel(data.thermal[index + 1].lutData, wheel, posWheel, initTemp, finalTemp)
+		drawWheel(data.thermal[index + 1].lutData, wheel, posWheel, posBrake, initTemp, finalTemp)
 		local colorWear
 		if (1 - wheel.tyreWear) >= 0.5 then
 			colorWear = utils.colorLerp(COLOR.WHITE, COLOR.YELLOW, utils.remapIntervalWithLimits((1 - wheel.tyreWear), 1, 0.5, 0, 1))

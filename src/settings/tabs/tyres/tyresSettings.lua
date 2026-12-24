@@ -12,6 +12,7 @@ local defaultValues = {
 	psiDeltaActive = true,
 	coreTempActive = true,
 	wearActive = true,
+	brakeTempActive = true,
 }
 
 tyresSettings.store = ac.storage(defaultValues)
@@ -59,6 +60,11 @@ function tyresSettings.tyresSettings()
 	pos.y = pos.y + 25
 	if toggleButton.main("wear", vec2(pos.x, pos.y), tyresSettings.store.wearActive, language.get("WEAR")) then
 		tyresSettings.store.wearActive = not tyresSettings.store.wearActive
+	end
+
+	pos.y = pos.y + 25
+	if toggleButton.main("brakeTemp", vec2(pos.x, pos.y), tyresSettings.store.brakeTempActive, language.get("BRAKE")) then
+		tyresSettings.store.brakeTempActive = not tyresSettings.store.brakeTempActive
 	end
 
 	pos.y = pos.y + 40

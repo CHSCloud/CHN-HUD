@@ -19,15 +19,10 @@ local defaultValues = {
 	telemetryClutch = false,
 	telemetryHandbrake = false,
 	telemetryFFB = false,
-	telemetryGear = true,
+	telemetryGear = false,
 }
 
 telemetrySettings.store = ac.storage(defaultValues)
-
-local positionsTelemetry = {
-	language.get("LEFT"),
-	language.get("RIGHT"),
-}
 
 local function resetToDefault()
 	for key, value in pairs(defaultValues) do
@@ -38,6 +33,10 @@ end
 function telemetrySettings.mainWindow()
 	local posYTelemetry = 110
 	local posXTelemetry = 20
+	local positionsTelemetry = {
+		language.get("LEFT"),
+		language.get("RIGHT"),
+	}
 	ui.setCursor(vec2(posXTelemetry - 5, posYTelemetry))
 	ui.dwriteDrawText(language.get("TELEMETRY"), 12, vec2(posXTelemetry - 5, posYTelemetry - 25), COLOR.WHITE)
 	if toggleButton.main("activeTelemetry", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryActive, "") then
@@ -83,7 +82,7 @@ function telemetrySettings.mainWindow()
 
 		posYTelemetry = 90
 		posXTelemetry = posXTelemetry + 290
-		ui.drawLine(vec2(posXTelemetry - 15, posYTelemetry), vec2(posXTelemetry - 15, posYTelemetry + 170), COLOR.WHITE_LINE, 2)
+		ui.drawLine(vec2(posXTelemetry - 15, posYTelemetry), vec2(posXTelemetry - 15, posYTelemetry + 220), COLOR.WHITE_LINE, 2)
 		posXTelemetry = posXTelemetry + 10
 		if
 			toggleButton.main("telemetryInverted", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryInverted, language.get("INVERT_GRAPH"))
@@ -124,9 +123,7 @@ function telemetrySettings.mainWindow()
 		end
 
 		posYTelemetry = posYTelemetry + 25
-		if
-			toggleButton.main("telemetryFFB", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryFFB, "FFB")
-		then
+		if toggleButton.main("telemetryFFB", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryFFB, "FFB") then
 			telemetrySettings.store.telemetryFFB = not telemetrySettings.store.telemetryFFB
 		end
 	end
