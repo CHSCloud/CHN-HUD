@@ -30,6 +30,7 @@ local generalPedalsSettings = require("src.settings.tabs.pedals.gereral.gereralP
 ---@field brakeTelemetry table
 ---@field clutchTelemetry table
 ---@field handbrakeTelemetry table
+---@field ffbTelemetry table
 ---@field gearTelemetry table
 ---@field lastTelemetryPeriod number
 local pedalsData = {}
@@ -97,6 +98,7 @@ function pedalsData.new()
 		brakeTelemetry = getEmptyTableBrake(telemetrySettings.store.telemetryPeriod),
 		clutchTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
 		handbrakeTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
+		ffbTelemetry = getEmptyTableDefault(telemetrySettings.store.telemetryPeriod),
 		gearTelemetry = getEmptyTableGear(telemetrySettings.store.telemetryPeriod),
 		lastTelemetryPeriod = telemetrySettings.store.telemetryPeriod,
 	}

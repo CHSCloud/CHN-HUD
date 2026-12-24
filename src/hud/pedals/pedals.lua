@@ -97,6 +97,9 @@ function pedals.windowMain()
 	if pedalsConfiguration.store.handbrakeActive then
 		bars.drawHandbrake(data)
 	end
+	if pedalsConfiguration.store.ffbActive then
+		bars.drawFFB(data)
+	end
 
 	data.currentWindowWidth = data.currentWindowWidth + 7 * generalPedalsSettings.store.pedalsScale
 

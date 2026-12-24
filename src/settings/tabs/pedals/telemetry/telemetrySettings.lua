@@ -18,6 +18,7 @@ local defaultValues = {
 	telemetryAbs = false,
 	telemetryClutch = false,
 	telemetryHandbrake = false,
+	telemetryFFB = false,
 	telemetryGear = true,
 }
 
@@ -120,6 +121,13 @@ function telemetrySettings.mainWindow()
 			toggleButton.main("telemetryHandbrake", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryHandbrake, language.get("HANDBRAKE"))
 		then
 			telemetrySettings.store.telemetryHandbrake = not telemetrySettings.store.telemetryHandbrake
+		end
+
+		posYTelemetry = posYTelemetry + 25
+		if
+			toggleButton.main("telemetryFFB", vec2(posXTelemetry, posYTelemetry), telemetrySettings.store.telemetryFFB, "FFB")
+		then
+			telemetrySettings.store.telemetryFFB = not telemetrySettings.store.telemetryFFB
 		end
 	end
 

@@ -256,6 +256,10 @@ function telemetry.drawTelemetry(data)
 	if telemetrySettings.store.telemetryHandbrake then
 		functionGraphDefault(data.handbrakeTelemetry, CAR.handbrake, COLOR.YELLOW, min, max)
 	end
+
+	if telemetrySettings.store.telemetryFFB then
+		functionGraphDefault(data.ffbTelemetry, math.abs(CAR.ffbFinal), COLOR.GRAY_LIGHT, min, max)
+	end
 end
 
 return telemetry

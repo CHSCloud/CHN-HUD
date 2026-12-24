@@ -177,4 +177,28 @@ function bars.drawHandbrake(data)
 	data.currentWindowWidth = data.currentWindowWidth + data.barSize.x + data.barSpace
 end
 
+---@param data pedalsData
+function bars.drawFFB(data)
+	data.contentMidle = 73 * generalPedalsSettings.store.pedalsScale
+	local posBar = vec2(data.currentWindowWidth, 6 * generalPedalsSettings.store.pedalsScale + data.contentTop)
+
+	local ffb = math.abs(CAR.ffbFinal)
+	local color = COLOR.GRAY
+	if ffb > 1 then
+		color = COLOR.RED
+	end
+
+	if pedalsConfigurationSettings.store.textBarsActive then
+		drawBarText(data, ffb * 100, color, posBar)
+	end
+
+	if pedalsConfigurationSettings.store.pedalLimitsLines then
+		drawBarWithLimits(data, posBar, ffb, color, false)
+	else
+		drawBarSimple(data, posBar, ffb, color, false)
+	end
+
+	data.currentWindowWidth = data.currentWindowWidth + data.barSize.x + data.barSpace
+end
+
 return bars

@@ -46,6 +46,7 @@ COLOR = {
 	BLACK = rgbm.from0255(0, 0, 0, 1),
 	GRAY = rgbm.from0255(119, 118, 124, 0.3),
 	GRAY_BG = rgbm.from0255(55, 55, 63, 0.85),
+	GRAY_LIGHT = rgbm.from0255(130, 130, 130, 1),
 	WHITE_LINE = rgbm.from0255(255, 255, 255, 0.8),
 }
 

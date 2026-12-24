@@ -9,6 +9,7 @@ local defaultValues = {
 	brakeActive = true,
 	clutchActive = true,
 	handbrakeActive = false,
+	ffbActive = false,
 	textBarsActive = false,
 	pedalLimitsLines = true,
 }
@@ -56,6 +57,11 @@ function pedalsConfigurationSettings.mainWindow()
 	initPos = initPos + 25
 	if toggleButton.main("handbrake", vec2(20, initPos), pedalsConfigurationSettings.store.handbrakeActive, language.get("HANDBRAKE")) then
 		pedalsConfigurationSettings.store.handbrakeActive = not pedalsConfigurationSettings.store.handbrakeActive
+	end
+
+	initPos = initPos + 25
+	if toggleButton.main("ffb", vec2(20, initPos), pedalsConfigurationSettings.store.ffbActive, "FFB") then
+		pedalsConfigurationSettings.store.ffbActive = not pedalsConfigurationSettings.store.ffbActive
 	end
 
 	initPos = initPos + 35
