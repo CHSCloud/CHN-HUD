@@ -7,6 +7,7 @@ local radarSettings = require("src.settings.tabs.radar.radarSettings")
 
 local cars = require("src.hud.radar.components.cars")
 local lines = require("src.hud.radar.components.lines")
+local radarColor = require("src.hud.radar.components.radarColor")
 
 local radar = {}
 
@@ -19,13 +20,14 @@ end
 
 function radar.windowMain()
 	data.currentWindowSize = vec2(200, 200):scale(radarSettings.store.radarScale)
-	--rect.drawRectRounded(vec2(0, 0), vec2(data.currentWindowSize.x, data.currentWindowSize.y), COLOR.GRAY_BG, 5, 20)
 
 	---@Credits This calculated is based on the "Radar" app from CMRT Complete HUD.
 	local myCarPosition = CAR.position
 	local myCarLook = CAR.look
 	local myCarAngle = math.atan2(myCarLook.z, myCarLook.x)
 	local rotator = quat():setAngleAxis(myCarAngle + math.pi / 2, 0, 1, 0)
+
+	local radarColor = radarColor.getRadarColor(myCarPosition)
 
 	for _, car in ipairs(DRIVERS) do
 		---@Credits This calculated is based on the "Radar" app from CMRT Complete HUD.
@@ -37,13 +39,11 @@ function radar.windowMain()
 		local screenOffset = vec2(offset.x, offset.z) * scaler
 		local screenPos = data.currentWindowSize / 2 + screenOffset * data.currentWindowSize
 
-		--local carAngle = math.atan2(car.look.z, car.look.x)
-		--local relativeAngle = carAngle - myCarAngle
 		local carSize = vec2(
 			utils.remapInterval(car.carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
 			utils.remapInterval(car.carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
 		)
-		cars.drawCar(data, screenPos, car, carSize, distance)
+		cars.drawCar(data, screenPos, car, carSize, distance, radarColor)
 	end
 
 	lines.drawLines(
@@ -51,7 +51,8 @@ function radar.windowMain()
 		vec2(
 			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.x, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.x),
 			utils.remapInterval(DRIVERS[CAR.racePosition].carSize.y, 0, radarSettings.store.radarRange, 0, data.currentWindowSize.y)
-		)
+		),
+		radarColor
 	)
 
 	window.resize(data.currentWindowSize, WINDOW_NAMES.radar)

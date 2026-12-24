@@ -8,7 +8,8 @@ local cars = {}
 ---@param car table
 ---@param carSize vec2
 ---@param distance number
-function cars.drawCar(data, pos, car, carSize, distance)
+---@param color rgbm
+function cars.drawCar(data, pos, car, carSize, distance, color)
     if distance < 8 and car.index ~= 0 then
         local init
         local final
@@ -31,7 +32,7 @@ function cars.drawCar(data, pos, car, carSize, distance)
 	rect.drawRectRounded(
 		pos - carSize / 2,
 		pos + carSize / 2,
-		COLOR.WHITE,
+		color,
 		2,
 		20
 	)

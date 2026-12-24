@@ -78,6 +78,7 @@ function window.resize(size, nameWindow)
 	window:resize(size * ui_info.uiScale)
 end
 
+---@Credits This function was inspired by the "settings.is_inside" function from CMRT Complete HUD.
 --- @param mousePos vec2
 --- @param x1 number
 --- @param x2 number
