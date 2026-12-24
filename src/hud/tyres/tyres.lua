@@ -21,10 +21,10 @@ end
 function tyres.windowMain()
 	data.wheels = CAR.wheels
 	rect.drawRectRounded(vec2(0, 0), data.currentWindowSize, WINDOWS_COLOR, 20 * tyresSettings.store.tyresScale, 20)
-	data.currentWindowSize = vec2(300, 250):scale(tyresSettings.store.tyresScale)
+	data.currentWindowSize = vec2(350, 250):scale(tyresSettings.store.tyresScale)
 	data.wheelsPos = vec2(0, 35):scale(tyresSettings.store.tyresScale)
 
-	local posLeft = 170
+	local posLeft = 220
 	if data.wheels[1].brakeTemperature == 0 or not tyresSettings.store.brakeTempActive then
 		posLeft = 150
 		data.currentWindowSize.x = 280 * tyresSettings.store.tyresScale 
@@ -44,6 +44,7 @@ function tyres.windowMain()
 	end
 
 	if tyresSettings.store.idealTempActive then
+		data.currentWindowSize.y = 285 * tyresSettings.store.tyresScale
 		data.wheelsPos = vec2(0, 70):scale(tyresSettings.store.tyresScale)
 		local tempString
 		if SELECTED_TEMPERATURE == 1 then

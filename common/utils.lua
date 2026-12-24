@@ -18,7 +18,7 @@ end
 --- @param outMax number
 --- @return number
 function utils.remapInterval(value, inMin, inMax, outMin, outMax)
-	return (outMin + (value - inMin) * (outMax - outMin) / (inMax - inMin))
+	return outMin + (value - inMin) * (outMax - outMin) / (inMax - inMin)
 end
 
 --- @param vec vec2 -- Vetor a ser rotacionado

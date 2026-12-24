@@ -51,13 +51,28 @@ local function drawWheel(lutData, wheel, pos, posBrake, initTemp, finalTemp)
 	if wheel.brakeTemperature ~= 0 and tyresSettings.store.brakeTempActive then
 		local transition
 		local brakeColor
-		ac.log(tostring(wheel.brakeTemperature))
 		if wheel.brakeTemperature >= 600 then
 			transition = utils.remapInterval(wheel.brakeTemperature, 600, 900, 0, 1)
 			brakeColor = utils.colorLerp(COLOR.GREEN, COLOR.RED, transition)
 		else
 			transition = utils.remapInterval(wheel.brakeTemperature, 200, 600, 0, 1)
 			brakeColor = utils.colorLerp(COLOR.BLUE_SKY, COLOR.GREEN, transition)
+		end
+
+		local tempString
+		if SELECTED_TEMPERATURE == 1 then
+			tempString = string.format("%0.f ºC", wheel.brakeTemperature)
+		else
+			tempString = string.format("%0.f ºF", wheel.brakeTemperature * 9 / 5 + 32)
+		end
+
+		if pos.x > 100 * tyresSettings.store.tyresScale then
+			ui.setCursor(posBrake + vec2(-90, -10):scale(tyresSettings.store.tyresScale))
+			ui.dwriteTextAligned(tempString, 12 * tyresSettings.store.tyresScale, ui.Alignment.End, ui.Alignment.Center, vec2(100, 20):scale(tyresSettings.store.tyresScale), false, brakeColor)
+			
+		else
+			ui.setCursor(posBrake + vec2(2,-10):scale(tyresSettings.store.tyresScale))
+			ui.dwriteTextAligned(tempString, 12 * tyresSettings.store.tyresScale, ui.Alignment.Start, ui.Alignment.Center, vec2(100, 20):scale(tyresSettings.store.tyresScale), false, brakeColor)
 		end
 
 		rect.drawRectRounded(

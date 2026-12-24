@@ -64,7 +64,7 @@ function fuel.drawFuel(data)
 		vec2(lenght + 25 * generalPedalsSettings.store.pedalsScale, 20 * generalPedalsSettings.store.pedalsScale)
 	)
 
-	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(20 * generalPedalsSettings.store.pedalsScale))
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(22 * generalPedalsSettings.store.pedalsScale))
 	ui.dwriteTextAligned(
 		fuelString,
 		data.fontContentBottom,
@@ -75,7 +75,7 @@ function fuel.drawFuel(data)
 		fuelColor
 	)
 
-	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(0, 2):scale(generalPedalsSettings.store.pedalsScale))
+	ui.setCursor(data.contentPositions[generalPedalsSettings.store.fuelPos][1] + vec2(5, 2):scale(generalPedalsSettings.store.pedalsScale))
 	if MY_CAR.fuel < 5.005 then
 		if (4 * TIMER) % 2 >= 1 then
 			ui.image("assets/pedals/Fuel.png", vec2(16, 16):scale(generalPedalsSettings.store.pedalsScale), fuelColor, ui.ImageFit.Fit)
