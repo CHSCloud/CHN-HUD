@@ -170,6 +170,34 @@ local function drawGraphBrakeInverted(telemetryData, parameter, color, min, max)
 end
 
 ---@param data pedalsData
+---@param min vec2
+---@param max vec2
+local function drawGearShiftsInverted(data, min, max)
+	if data.currentGear ~= CAR.gear then
+		table.insert(data.gearTelemetry, 1, true)
+		table.remove(data.gearTelemetry, #data.gearTelemetry)
+	else
+		table.insert(data.gearTelemetry, 1, false)
+		table.remove(data.gearTelemetry, #data.gearTelemetry)
+	end
+
+	local lenght = (400 * generalPedalsSettings.store.pedalsScale) / telemetrySettings.store.telemetryPeriod
+	for i, value in ipairs(data.gearTelemetry) do
+		if value then
+			local xAxis = min.x + i * lenght
+
+			if xAxis < max.x then
+				ui.drawRectFilled(
+					vec2(xAxis - 1 * generalPedalsSettings.store.pedalsScale, min.y),
+					vec2(xAxis + 1 * generalPedalsSettings.store.pedalsScale, max.y),
+					COLOR.WHITE
+				)
+			end
+		end
+	end
+end
+
+---@param data pedalsData
 local function drawGearShifts(data, min, max)
 	if data.currentGear ~= CAR.gear then
 		data.gearTelemetry[#data.gearTelemetry + 1] = true
@@ -206,7 +234,7 @@ function telemetry.drawTelemetry(data)
 	local min = vec2(data.currentWindowWidth + 5 * generalPedalsSettings.store.pedalsScale, 10 * generalPedalsSettings.store.pedalsScale)
 	local max = vec2(
 		data.currentWindowWidth
-		+ telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
+			+ telemetrySettings.store.telemetryLenght * generalPedalsSettings.store.pedalsScale
 			- 5 * generalPedalsSettings.store.pedalsScale,
 		data.currentWindowSize.y - 10 * generalPedalsSettings.store.pedalsScale
 	)
@@ -229,16 +257,19 @@ function telemetry.drawTelemetry(data)
 
 	local functionGraphDefault
 	local functionGraphBrake
+	local functionGear
 	if telemetrySettings.store.telemetryInverted then
 		functionGraphDefault = drawGraphDefaultInverted
 		functionGraphBrake = drawGraphBrakeInverted
+		functionGear = drawGearShiftsInverted
 	else
 		functionGraphDefault = drawGraphDefault
 		functionGraphBrake = drawGraphBrake
+		functionGear = drawGearShifts
 	end
 
 	if telemetrySettings.store.telemetryGear then
-		drawGearShifts(data, min, max)
+		functionGear(data, min, max)
 	end
 
 	if telemetrySettings.store.telemetryThrottle then
